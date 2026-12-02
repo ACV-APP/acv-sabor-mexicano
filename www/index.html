@@ -1,1 +1,2736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#9A3412">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <title>Arte Creación Visual - Sabor Mexicano GPS</title>
+    <style>
+        :root {
+            --primary: #C2410C;
+            --secondary: #431407;
+            --accent: #15803D;
+            --neon: #FDBA74;
+            --route-blue: #2563EB;
+            --bg-outer: #E7E5E4;
+            --bg-main: #FFFBF5;
+            --bg-card: #FFFFFF;
+            --bg-soft: #FEF3C7;
+            --text-dark: #1C1917;
+            --text-muted: #78716C;
+            --border-light: #FDE68A;
+            --shadow-sm: 0 4px 14px rgba(67, 20, 7, 0.08);
+            --shadow-md: 0 10px 28px rgba(194, 65, 12, 0.25);
+            --radius-lg: 22px;
+            --radius-md: 15px;
+            --radius-sm: 10px;
+        }
+        body.theme-agave {
+            --primary: #047857;
+            --secondary: #064E3B;
+            --accent: #D97706;
+            --neon: #6EE7B7;
+            --bg-outer: #D1FAE5;
+            --bg-main: #F0FDF4;
+            --bg-card: #FFFFFF;
+            --bg-soft: #DCFCE7;
+            --text-dark: #064E3B;
+            --text-muted: #4B5563;
+            --border-light: #A7F3D0;
+            --shadow-md: 0 10px 28px rgba(4, 120, 87, 0.25);
+        }
+        body.theme-night {
+            --primary: #E11D48;
+            --secondary: #090D16;
+            --accent: #10B981;
+            --neon: #FDA4AF;
+            --bg-outer: #020617;
+            --bg-main: #0F172A;
+            --bg-card: #1E293B;
+            --bg-soft: #334155;
+            --text-dark: #F8FAFC;
+            --text-muted: #94A3B8;
+            --border-light: #334155;
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 10px 28px rgba(225, 29, 72, 0.3);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg-outer);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+        .app-shell {
+            width: 100%;
+            max-width: 500px;
+            background-color: var(--bg-main);
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 45px rgba(0, 0, 0, 0.22);
+            overflow-x: hidden;
+            transition: background-color 0.35s ease;
+        }
+        header {
+            background: linear-gradient(145deg, var(--secondary) 0%, var(--primary) 100%);
+            color: #FFFFFF;
+            padding: calc(15px + env(safe-area-inset-top)) 16px 18px;
+            border-bottom-left-radius: 26px;
+            border-bottom-right-radius: 26px;
+            box-shadow: var(--shadow-md);
+            z-index: 100;
+            transition: background 0.35s ease;
+        }
+        .brand-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 4px;
+        }
+        .brand-logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+        }
+        .brand-logo-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1.5px solid var(--neon);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .brand-text-group {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+        .brand-main-name {
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+        .brand-sub-tag {
+            font-size: 8.5px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #0F172A;
+            background: linear-gradient(145deg, #F8FAFC 0%, #CBD5E1 50%, #E2E8F0 100%);
+            border: 1px solid #94A3B8;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(0, 0, 0, 0.4);
+            padding: 2px 7px;
+            border-radius: 4px;
+            margin-top: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            width: fit-content;
+            user-select: none;
+            pointer-events: none;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .btn-lang-toggle {
+            background: rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+            border: 1px solid var(--neon);
+            padding: 6px 8px;
+            border-radius: 18px;
+            font-size: 10px;
+            font-weight: 900;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-theme-toggle {
+            background: rgba(255, 255, 255, 0.16);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 6px 8px;
+            border-radius: 18px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-gps-trigger {
+            background: #FFFFFF;
+            color: var(--secondary);
+            border: none;
+            padding: 6px 8px;
+            border-radius: 18px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            white-space: nowrap;
+        }
+        .btn-gps-trigger.connected {
+            background: #DCFCE7;
+            color: #15803D;
+        }
+        .cartoon-banner-stage {
+            background: rgba(0, 0, 0, 0.28);
+            border: 1.5px solid rgba(253, 186, 116, 0.45);
+            border-radius: 16px;
+            padding: 8px 12px 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        .cartoon-banner-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+        .cartoon-banner-title {
+            font-size: 13.5px;
+            font-weight: 900;
+            color: #FFFFFF;
+        }
+        .cartoon-banner-sub {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--neon);
+        }
+        .cartoon-track {
+            width: 100%;
+            height: 44px;
+            position: relative;
+            overflow: hidden;
+        }
+        .cartoon-actor {
+            position: absolute;
+            top: 2px;
+            left: 0;
+            width: 44px;
+            height: 40px;
+            will-change: transform;
+        }
+        .big-menu-buttons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 14px 16px 6px;
+        }
+        .btn-big-menu {
+            background: var(--bg-card);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 14px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 6px;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+        .btn-big-menu:active { transform: scale(0.97); }
+        .btn-big-menu.active {
+            border-color: var(--primary);
+            background: var(--bg-soft);
+        }
+        .btn-big-menu-title {
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+        .btn-big-menu-sub {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .section-title {
+            padding: 14px 16px 8px;
+            font-size: 16px;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .menu-carousel {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 4px 16px 12px;
+            scrollbar-width: none;
+        }
+        .menu-carousel::-webkit-scrollbar { display: none; }
+        .food-card {
+            min-width: 168px;
+            max-width: 168px;
+            background: var(--bg-card);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 11px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+            transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.35s ease;
+        }
+        .food-card.in-cart {
+            border-color: var(--primary);
+            background: var(--bg-soft);
+        }
+        .food-svg-stage {
+            width: 100%;
+            height: 76px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.04));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 7px;
+            overflow: hidden;
+        }
+        .food-name {
+            font-size: 13.5px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 3px;
+            color: var(--text-dark);
+        }
+        .food-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.25;
+            margin-bottom: 9px;
+        }
+        .food-bottom-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px dashed var(--border-light);
+            padding-top: 7px;
+            gap: 4px;
+        }
+        .food-price {
+            font-size: 13.5px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-qty {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            border: none;
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-qty.minus {
+            background: var(--bg-soft);
+            color: var(--text-dark);
+            border: 1px solid var(--border-light);
+        }
+        .qty-val {
+            font-size: 12.5px;
+            font-weight: 900;
+            min-width: 14px;
+            text-align: center;
+            color: var(--text-dark);
+        }
+        .extras-grid {
+            padding: 0 16px 14px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+        }
+        .extra-chip {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 10px 11px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .extra-chip.active {
+            border-color: var(--accent);
+            background: var(--bg-soft);
+        }
+        .extra-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .extra-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+        .extra-cost {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+        .schedule-zone {
+            padding: 0 16px 14px;
+        }
+        .schedule-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 13px 14px;
+            box-shadow: var(--shadow-sm);
+        }
+        .schedule-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .schedule-title {
+            font-size: 13.5px;
+            font-weight: 900;
+            color: var(--text-dark);
+        }
+        .btn-test-bell {
+            background: var(--bg-soft);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            padding: 4px 8px;
+            font-size: 10.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .schedule-controls-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .schedule-controls-row input[type="time"] {
+            flex: 1;
+            min-height: 38px;
+            border: 1.5px solid var(--border-light);
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-dark);
+            background: var(--bg-main);
+        }
+        .btn-arm-timer {
+            background: var(--primary);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .timer-live-status {
+            margin-top: 8px;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--accent);
+            background: var(--bg-soft);
+            padding: 6px 10px;
+            border-radius: 8px;
+            display: none;
+        }
+        .bottom-map-section {
+            margin: 4px 16px 14px;
+            background: var(--bg-card);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+        .map-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 9px;
+        }
+        .map-section-label {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--text-dark);
+        }
+        .btn-reset-all {
+            background: #EF4444;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 10px;
+            padding: 6px 11px;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(239, 68, 68, 0.3);
+        }
+        .maps-box {
+            background: var(--bg-main);
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 7px 9px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 8px;
+        }
+        .maps-box input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            font-size: 12.5px;
+            color: var(--text-dark);
+            outline: none;
+        }
+        .btn-parse {
+            background: var(--primary);
+            color: #FFFFFF;
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 7px 11px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-parse.origin-btn {
+            background: var(--secondary);
+        }
+        .rate-config-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-soft);
+            color: var(--text-dark);
+            padding: 6px 11px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .rate-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 800;
+        }
+        .rate-input-wrap input {
+            width: 50px;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            padding: 3px 5px;
+            font-size: 12px;
+            font-weight: 800;
+            text-align: center;
+            color: var(--text-dark);
+            background: var(--bg-card);
+        }
+        .map-hero-wrapper {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1.5px solid var(--border-light);
+            position: relative;
+            background: #E2E8F0;
+        }
+        .map-viewport {
+            width: 100%;
+            height: 245px;
+            position: relative;
+            overflow: hidden;
+            cursor: crosshair;
+        }
+        .map-iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            pointer-events: none;
+        }
+        .btn-demo-speed {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(15, 23, 42, 0.92);
+            color: #FDBA74;
+            border: 1.5px solid #FDBA74;
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            z-index: 30;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+        .btn-demo-speed.fast {
+            background: #FDBA74;
+            color: #0F172A;
+        }
+        .map-tap-hint {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: rgba(15, 23, 42, 0.84);
+            color: #FFFFFF;
+            padding: 5px 9px;
+            border-radius: 9px;
+            font-size: 10.5px;
+            font-weight: 600;
+            z-index: 25;
+            pointer-events: none;
+        }
+        .route-overlay-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .driver-badge-live {
+            position: absolute;
+            font-size: 27px;
+            z-index: 20;
+            transform: translate(-50%, -50%);
+            transition: left 0.35s linear, top 0.35s linear;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+            pointer-events: none;
+        }
+        .route-pill-overlay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--route-blue);
+            color: #FFFFFF;
+            padding: 7px 11px;
+            border-radius: 11px;
+            z-index: 30;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+            font-size: 12px;
+            display: none;
+        }
+        .route-pill-overlay.visible { display: block; }
+        .route-pill-time {
+            font-size: 14px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .route-pill-dist {
+            font-size: 10.5px;
+            opacity: 0.92;
+            margin-top: 2px;
+        }
+        .coords-status-strip {
+            background: var(--bg-soft);
+            padding: 6px 10px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--border-light);
+        }
+        .map-footer-bar {
+            background: var(--bg-card);
+            padding: 9px 11px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            border-top: 1px solid var(--border-light);
+        }
+        .agency-footer-zone {
+            padding: 4px 16px 115px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .btn-whatsapp-contact {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 14px 18px;
+            border-radius: var(--radius-lg);
+            font-size: 15px;
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.32);
+        }
+        .agency-banner {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, var(--primary) 100%);
+            border-radius: 22px;
+            padding: 20px 18px;
+            color: #FFFFFF;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25);
+        }
+        .agency-icons-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .agency-tech-pill {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 11px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+        .agency-banner-title {
+            font-size: 19px;
+            font-weight: 900;
+            margin-bottom: 4px;
+        }
+        .agency-banner-sub {
+            font-size: 13px;
+            font-weight: 700;
+            color: #FDBA74;
+            margin-bottom: 6px;
+        }
+        .agency-banner-desc {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.4;
+        }
+        .cart-bar {
+            position: fixed;
+            bottom: calc(16px + env(safe-area-inset-bottom));
+            left: 50%;
+            transform: translate(-50%, 160%);
+            width: calc(100% - 32px);
+            max-width: 468px;
+            background: var(--secondary);
+            color: #FFFFFF;
+            border-radius: var(--radius-lg);
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            z-index: 600;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .cart-bar.visible { transform: translate(-50%, 0); }
+        .cart-count {
+            background: var(--primary);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 13px;
+            margin-right: 10px;
+        }
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            z-index: 700;
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .modal-overlay.open { display: flex; }
+        .bottom-sheet {
+            background: var(--bg-card);
+            width: 100%;
+            max-width: 500px;
+            border-top-left-radius: 28px;
+            border-top-right-radius: 28px;
+            padding: 18px 20px calc(28px + env(safe-area-inset-bottom));
+            max-height: 92vh;
+            overflow-y: auto;
+            color: var(--text-dark);
+        }
+        .sheet-handle {
+            width: 42px;
+            height: 5px;
+            background: var(--border-light);
+            border-radius: 10px;
+            margin: 0 auto 14px;
+        }
+        .cart-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 13px;
+        }
+        .note-box-wrapper { margin-top: 10px; }
+        .note-box-wrapper label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .note-box-wrapper textarea {
+            width: 100%;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            padding: 8px 10px;
+            font-size: 12.5px;
+            resize: none;
+            outline: none;
+            background: var(--bg-main);
+            color: var(--text-dark);
+        }
+        .payment-section { margin-top: 12px; }
+        .payment-title {
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+        .payment-row-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .btn-pay-method {
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 10px 8px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: #FFFFFF;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+            transition: transform 0.12s ease, border-color 0.2s ease;
+        }
+        .btn-pay-method:active { transform: scale(0.97); }
+        .btn-pay-method.selected { border-color: var(--neon); }
+        .pay-paypal { background: linear-gradient(135deg, #003087 0%, #0079C1 100%); }
+        .pay-transfer { background: linear-gradient(135deg, #1E293B 0%, #475569 100%); }
+        .pay-mp {
+            width: 100%;
+            background: linear-gradient(135deg, #009EE3 0%, #00B1EA 100%);
+        }
+        .payment-details-card {
+            display: none;
+            background: var(--bg-soft);
+            border: 1.5px dashed var(--primary);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-top: 8px;
+            font-size: 12px;
+            line-height: 1.45;
+            color: var(--text-dark);
+        }
+        .payment-details-card.visible { display: block; }
+        .summary-box {
+            background: var(--bg-main);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            margin: 12px 0;
+            font-size: 13.5px;
+        }
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+        .summary-line.total {
+            color: var(--text-dark);
+            font-weight: 900;
+            font-size: 17px;
+            border-top: 1px dashed var(--border-light);
+            padding-top: 8px;
+            margin-bottom: 0;
+        }
+        .btn-primary-full {
+            width: 100%;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: #FFFFFF;
+            border: none;
+            padding: 14px;
+            border-radius: var(--radius-md);
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            line-height: 1.25;
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+        }
+        .toast-msg {
+            position: fixed;
+            top: calc(18px + env(safe-area-inset-top));
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0F172A;
+            color: #FFFFFF;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 900;
+            display: none;
+            text-align: center;
+            max-width: 90%;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
+    </style>
+</head>
+<body>
+    <div id="toastBox" class="toast-msg"></div>
+
+    <div class="app-shell">
+        <header>
+            <div class="brand-row">
+                <div class="brand-logo-wrap">
+                    <div class="brand-logo-badge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="14" height="12" rx="2"></rect>
+                            <line x1="2" y1="7" x2="16" y2="7"></line>
+                            <rect x="13" y="9" width="9" height="13" rx="2" fill="rgba(0,0,0,0.35)" stroke="#FFFFFF" stroke-width="2"></rect>
+                            <line x1="17.5" y1="19" x2="17.51" y2="19"></line>
+                        </svg>
+                    </div>
+                    <div class="brand-text-group">
+                        <span class="brand-main-name">Arte Creación Visual</span>
+                        <span class="brand-sub-tag" id="plateTag">🌮 SABOR MEXICANO</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button type="button" class="btn-lang-toggle" id="langBtn" onclick="toggleAppLanguage()">🌐 EN</button>
+                    <button type="button" class="btn-theme-toggle" id="themeBtn" onclick="cycleMarketingTheme()">🎨 1/3</button>
+                    <button type="button" class="btn-gps-trigger" id="gpsHeaderBtn" onclick="requestExactHardwareTracking()">✓ GPS</button>
+                </div>
+            </div>
+
+            <div class="cartoon-banner-stage">
+                <div class="cartoon-banner-header">
+                    <span class="cartoon-banner-title" id="bannerGreetTitle">¡Antojo Mexicano al Instante!</span>
+                    <span class="cartoon-banner-sub" id="bannerGreetSub">Entrega GPS en vivo</span>
+                </div>
+                <div class="cartoon-track" id="cartoonTrack">
+                    <div class="cartoon-actor" id="actorTaco">
+                        <svg viewBox="0 0 60 54" width="44" height="40">
+                            <path d="M8 38 C8 16 52 16 52 38 Z" fill="#F59E0B" stroke="#92400E" stroke-width="2.5"/>
+                            <path d="M12 30 Q20 22 28 30 T48 28" stroke="#16A34A" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <circle cx="22" cy="24" r="2.5" fill="#DC2626"/>
+                            <circle cx="38" cy="24" r="2.5" fill="#DC2626"/>
+                            <circle cx="25" cy="33" r="2.2" fill="#0F172A"/>
+                            <circle cx="35" cy="33" r="2.2" fill="#0F172A"/>
+                            <path d="M27 37 Q30 40 33 37" stroke="#0F172A" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="cartoon-actor" id="actorAvocado">
+                        <svg viewBox="0 0 60 54" width="44" height="40">
+                            <path d="M30 8 C18 8 14 24 14 35 C14 45 21 50 30 50 C39 50 46 45 46 35 C46 24 42 8 30 8 Z" fill="#15803D"/>
+                            <path d="M30 12 C21 12 18 25 18 35 C18 42 23 46 30 46 C37 46 42 42 42 35 C42 25 39 12 30 12 Z" fill="#A3E635"/>
+                            <circle cx="30" cy="36" r="8" fill="#78350F"/>
+                            <ellipse cx="30" cy="11" rx="16" ry="3.5" fill="#FBBF24" stroke="#B45309" stroke-width="1.5"/>
+                            <path d="M23 11 L26 4 L34 4 L37 11 Z" fill="#D97706"/>
+                            <circle cx="25" cy="23" r="2" fill="#0F172A"/>
+                            <circle cx="35" cy="23" r="2" fill="#0F172A"/>
+                        </svg>
+                    </div>
+                    <div class="cartoon-actor" id="actorChili">
+                        <svg viewBox="0 0 60 54" width="44" height="40">
+                            <path d="M20 14 C36 14 46 28 42 46 C35 44 22 36 18 22 C17 17 18 14 20 14 Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="2"/>
+                            <path d="M19 14 Q14 8 22 6" stroke="#15803D" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                            <circle cx="26" cy="24" r="2" fill="#FFFFFF"/>
+                            <circle cx="33" cy="27" r="2" fill="#FFFFFF"/>
+                            <path d="M26 31 Q30 35 34 32" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="cartoon-actor" id="actorDrink">
+                        <svg viewBox="0 0 60 54" width="44" height="40">
+                            <path d="M18 16 L42 16 L38 48 L22 48 Z" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+                            <path d="M20 24 L40 24 L38 47 L22 47 Z" fill="#F59E0B"/>
+                            <line x1="34" y1="6" x2="30" y2="28" stroke="#E11D48" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="26" cy="34" r="2" fill="#0F172A"/>
+                            <circle cx="34" cy="34" r="2" fill="#0F172A"/>
+                            <path d="M27 39 Q30 42 33 39" stroke="#0F172A" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="big-menu-buttons-grid">
+            <button type="button" class="btn-big-menu active" id="btnBigFood" onclick="focusMenuSection('food')">
+                <span style="font-size: 28px;">🌮</span>
+                <span class="btn-big-menu-title" id="bigFoodTitle">MENÚ COMIDA MEXICANA</span>
+                <span class="btn-big-menu-sub" id="bigFoodSub">6 Platillos Tradicionales</span>
+            </button>
+            <button type="button" class="btn-big-menu" id="btnBigDrinks" onclick="focusMenuSection('drinks')">
+                <span style="font-size: 28px;">🍹</span>
+                <span class="btn-big-menu-title" id="bigDrinksTitle">MENÚ BEBIDAS Y POSTRES</span>
+                <span class="btn-big-menu-sub" id="bigDrinksSub">6 Aguas Frescas y Dulces</span>
+            </button>
+        </div>
+        <div class="section-title" id="foodSectionAnchor">
+            <span id="foodCarouselTitle">🌮 Platillos Mexicanos</span>
+            <span id="foodBadgeHint" style="font-size: 11px; color: var(--primary); font-weight: 800;">Desliza →</span>
+        </div>
+        <div class="menu-carousel" id="foodCarouselList"></div>
+
+        <div class="section-title" id="drinksSectionAnchor">
+            <span id="drinksCarouselTitle">🍹 Bebidas y Postres</span>
+            <span id="drinksBadgeHint" style="font-size: 11px; color: var(--primary); font-weight: 800;">Desliza →</span>
+        </div>
+        <div class="menu-carousel" id="drinksCarouselList"></div>
+
+        <div class="section-title" style="padding-top: 4px;">
+            <span id="extrasSectionTitle">🌶️ Ingredientes Extras</span>
+            <span id="extrasHintLabel" style="font-size: 11px; color: var(--text-muted); font-weight: 700;">Toca para agregar</span>
+        </div>
+        <div class="extras-grid" id="extrasGridList"></div>
+
+        <div class="schedule-zone">
+            <div class="schedule-card">
+                <div class="schedule-header-row">
+                    <span class="schedule-title" id="scheduleCardTitle">⏰ Programar Orden Automática</span>
+                    <button type="button" class="btn-test-bell" id="btnTestBell" onclick="triggerTestAlarmIn5Sec()">🔔 Probar Timbre (5s)</button>
+                </div>
+                <div class="schedule-controls-row">
+                    <input type="time" id="scheduledTimeInput">
+                    <button type="button" class="btn-arm-timer" id="btnArmTimer" onclick="armScheduledOrderAlarm()">Activar Reloj</button>
+                </div>
+                <div class="timer-live-status" id="timerLiveStatus"></div>
+            </div>
+        </div>
+        <div class="bottom-map-section">
+            <div class="map-top-bar">
+                <span class="map-section-label" id="mapSectionTitle">📍 Ubicación y Ruta de Entrega</span>
+                <button type="button" class="btn-reset-all" id="btnResetAll" onclick="resetFullApp()">🔄 Reset</button>
+            </div>
+
+            <div class="maps-box">
+                <span style="font-size:14px;">🟢</span>
+                <input type="text" id="originInput" placeholder="Detectando tu ubicación GPS...">
+                <button type="button" class="btn-parse origin-btn" id="btnOriginSet" onclick="setOriginFromInput()">Origen</button>
+            </div>
+
+            <div class="maps-box">
+                <span style="font-size:14px;">🏁</span>
+                <input type="text" id="mapsInput" placeholder="Dirección de entrega o link Google Maps...">
+                <button type="button" class="btn-parse" id="btnDestSet" onclick="setDestinationFromInput()">Entrega</button>
+            </div>
+
+            <div class="rate-config-bar">
+                <span id="rateLabelText">Tarifa envío por km:</span>
+                <div class="rate-input-wrap">
+                    <span id="currencySymbolHeader">$</span>
+                    <input type="number" id="ratePerKmInput" value="10" min="1" step="0.5" onchange="recalculateCurrentRoute()">
+                    <span>/ km</span>
+                </div>
+            </div>
+
+            <div class="map-hero-wrapper">
+                <div class="map-viewport" id="mapViewport" onclick="selectPointOnMapClick(event)">
+                    <iframe id="osmIframe" class="map-iframe" src="about:blank"></iframe>
+
+                    <button type="button" class="btn-demo-speed" id="btnDemoSpeed" onclick="toggleDemoSpeed(event)">⚡ Botón Demo</button>
+
+                    <div class="map-tap-hint" id="mapTapHintText">👆 Toca el mapa para fijar entrega</div>
+
+                    <svg class="route-overlay-svg" id="routeSvgLayer" style="display:none;" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <line id="activeRouteLine" x1="20" y1="78" x2="80" y2="25" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" opacity="0.92"/>
+                        <circle id="originDotSvg" cx="20" cy="78" r="2.2" fill="#15803D" stroke="#FFFFFF" stroke-width="0.9"/>
+                    </svg>
+
+                    <div id="destPinBadge" class="driver-badge-live" style="left: 80%; top: 25%; display:none;">🏁</div>
+                    <div id="driverPin" class="driver-badge-live" style="left: 20%; top: 78%; display:none;">🛵</div>
+
+                    <div class="route-pill-overlay" id="routePill">
+                        <div class="route-pill-time">
+                            <span>⏱️</span>
+                            <span id="pillEta">0 min</span>
+                        </div>
+                        <div class="route-pill-dist" id="pillDist">0.0 km</div>
+                    </div>
+                </div>
+
+                <div class="coords-status-strip">
+                    <span id="originCoordsLabel">GPS: Iniciando...</span>
+                    <span id="destCoordsLabel">Entrega: Toca el mapa</span>
+                </div>
+
+                <div class="map-footer-bar">
+                    <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 66%;">
+                        <strong style="color: var(--primary);" id="footerDestPrefix">Entrega:</strong>
+                        <span id="footerDestLabel">Selecciona punto en el mapa</span>
+                    </div>
+                    <span style="font-weight: 800; color: var(--accent);" id="footerFeeLabel">Envío: 0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="agency-footer-zone">
+            <button type="button" class="btn-whatsapp-contact" style="border:none; width:100%; cursor:pointer;" onclick="openDirectWhatsAppContact()">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span id="btnWaDirectText">Contacto Directo WhatsApp</span>
+            </button>
+
+            <div class="agency-banner">
+                <div class="agency-icons-row">
+                    <a class="agency-tech-pill" href="https://artecreacionvisual.mx" target="_blank" rel="noopener">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FDBA74" stroke-width="2.5">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                        </svg>
+                        <span id="pillMobileAppText">APP MÓVIL</span>
+                    </a>
+                    <a class="agency-tech-pill" href="https://artecreacionvisual.mx" target="_blank" rel="noopener">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2.5">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        <span id="pillWebSiteText">SITIO WEB</span>
+                    </a>
+                </div>
+                <div class="agency-banner-title">Arte Creación Visual</div>
+                <div class="agency-banner-sub" id="agencySubText">Agencia de Web y APP</div>
+                <div class="agency-banner-desc" id="agencyDescText">
+                    <strong>Paquetes Web y App con TODO INCLUIDO.</strong> Creamos aplicaciones móviles a medida, plataformas de pedidos con rastreo GPS y sitios web de alto impacto para hacer crecer tu negocio.
+                </div>
+            </div>
+        </div>
+        <div class="cart-bar" id="cartBar" onclick="openCheckout()">
+            <div style="display: flex; align-items: center;">
+                <span class="cart-count" id="cartCountBadge">0</span>
+                <span style="font-weight: 700; font-size: 15px;" id="cartBarTitle">Ver mi orden</span>
+            </div>
+            <span style="font-weight: 800; font-size: 16px;" id="cartTotalPreview">$0.00</span>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+        <div class="bottom-sheet">
+            <div class="sheet-handle"></div>
+            <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 10px;" id="modalTitleText">Resumen y Ticket de Pedido</h2>
+            <div id="cartItemsContainer"></div>
+
+            <div class="note-box-wrapper">
+                <label for="orderPersonalNote" id="lblDriverNote">📝 Indicaciones de preparación o entrega (opcional):</label>
+                <textarea id="orderPersonalNote" rows="2" placeholder="Ej. Salsa aparte, casa color beige, tocar timbre..."></textarea>
+            </div>
+
+            <div class="payment-section">
+                <div class="payment-title" id="lblSelectPay">💳 Selecciona método de pago:</div>
+                <div class="payment-row-2col">
+                    <button type="button" class="btn-pay-method pay-paypal" id="btnPayPaypal" onclick="selectPaymentMethod('paypal')">
+                        <span>🅿️</span>
+                        <span id="txtPayPaypal">Pagar con PayPal</span>
+                    </button>
+                    <button type="button" class="btn-pay-method pay-transfer" id="btnPayTransfer" onclick="selectPaymentMethod('transfer')">
+                        <span>🏦</span>
+                        <span id="txtPayTransfer">Transferencia SPEI</span>
+                    </button>
+                </div>
+                <button type="button" class="btn-pay-method pay-mp" id="btnPayMp" onclick="selectPaymentMethod('mercadopago')">
+                    <span>🤝</span>
+                    <span id="txtPayMp">Pagar por Mercado Pago</span>
+                </button>
+                <div id="paymentDetailsCard" class="payment-details-card"></div>
+            </div>
+
+            <div class="summary-box">
+                <div class="summary-line">
+                    <span id="sumScheduleLbl">Programación</span>
+                    <span id="checkoutSchedule" style="font-weight: 700; color: var(--primary);">Inmediato</span>
+                </div>
+                <div class="summary-line">
+                    <span id="sumDestLbl">Dirección de entrega</span>
+                    <span id="checkoutDest" style="font-weight: 700; color: var(--text-dark); max-width: 185px; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">--</span>
+                </div>
+                <div class="summary-line">
+                    <span id="sumDistLbl">Distancia / Tarifa</span>
+                    <span id="checkoutRouteInfo">--</span>
+                </div>
+                <div class="summary-line">
+                    <span id="sumSubLbl">Alimentos y Extras</span>
+                    <span id="checkoutSubtotal">$0.00</span>
+                </div>
+                <div class="summary-line">
+                    <span id="sumKmLbl">Envío GPS (km × tarifa)</span>
+                    <span id="checkoutDelivery">$0.00</span>
+                </div>
+                <div class="summary-line total">
+                    <span id="sumTotalLbl">Total a pagar</span>
+                    <span id="checkoutTotal">$0.00</span>
+                </div>
+            </div>
+
+            <button type="button" class="btn-primary-full" onclick="launchLiveDriverOnMap()">
+                <span>📲</span>
+                <span id="btnFinalConfirmText">Confirmar Orden, Enviar Ticket WhatsApp y Rastrear Entrega</span>
+            </button>
+        </div>
+    </div>
+    <script>
+        (function () {
+            "use strict";
+
+            const PROTO = "https:" + "//";
+            const CURRENCY = String.fromCharCode(36);
+            const WHATSAPP_NUMBER = "+523337735472";
+
+            function formatMoney(val) {
+                return CURRENCY + Number(val).toFixed(2) + " MXN";
+            }
+
+            function pair(a, b) {
+                const arr = new Array();
+                arr.push(a);
+                arr.push(b);
+                return arr;
+            }
+
+            function at(arr, index) {
+                return arr.slice(index, index + 1).pop();
+            }
+
+            function setTxt(id, val) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            }
+
+            // SINTETIZADOR DE AUDIO NATIVO (WEB AUDIO API - OFFLINE APK / iOS / PC)
+            let sharedAudioCtx = null;
+            function getAudioContext() {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return null;
+                if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+                if (sharedAudioCtx.state === "suspended") {
+                    sharedAudioCtx.resume().catch(function () {});
+                }
+                return sharedAudioCtx;
+            }
+
+            function playToneNote(ctx, freq, startOffset, duration, waveType, peakGain) {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = waveType || "sine";
+                osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
+                gain.gain.setValueAtTime(0.001, ctx.currentTime + startOffset);
+                gain.gain.exponentialRampToValueAtTime(peakGain || 0.25, ctx.currentTime + startOffset + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + startOffset + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(ctx.currentTime + startOffset);
+                osc.stop(ctx.currentTime + startOffset + duration + 0.03);
+            }
+
+            // 1. Timbre de campana de cocina (cuando el reloj programado dispara la orden)
+            function playKitchenOrderBell() {
+                try {
+                    const ctx = getAudioContext();
+                    if (!ctx) return;
+                    playToneNote(ctx, 1046.5, 0.00, 0.65, "triangle", 0.30);
+                    playToneNote(ctx, 2093.0, 0.00, 0.55, "sine", 0.14);
+                    playToneNote(ctx, 1318.5, 0.22, 0.75, "triangle", 0.32);
+                    playToneNote(ctx, 2637.0, 0.22, 0.65, "sine", 0.15);
+                    if (navigator.vibrate) navigator.vibrate([180, 90, 220]);
+                } catch (e) {}
+            }
+
+            // 2. Timbre de puerta bitonal (cuando el repartidor llega al destino en el mapa)
+            function playDoorbellArrival() {
+                try {
+                    const ctx = getAudioContext();
+                    if (!ctx) return;
+                    playToneNote(ctx, 880.0, 0.00, 0.55, "sine", 0.34);
+                    playToneNote(ctx, 1760.0, 0.00, 0.45, "triangle", 0.12);
+                    playToneNote(ctx, 659.25, 0.34, 0.90, "sine", 0.36);
+                    playToneNote(ctx, 1318.5, 0.34, 0.75, "triangle", 0.14);
+                    if (navigator.vibrate) navigator.vibrate([250, 100, 250, 100, 350]);
+                } catch (e) {}
+            }
+            let currentLang = "es";
+
+            const I18N = {
+                es: {
+                    langBtn: "🌐 EN",
+                    plate: "🌮 SABOR MEXICANO",
+                    bannerTitle: "¡Antojo Mexicano al Instante!",
+                    bannerSub: "Entrega GPS en vivo",
+                    bigFoodTitle: "MENÚ COMIDA MEXICANA",
+                    bigFoodSub: "6 Platillos Tradicionales",
+                    bigDrinksTitle: "MENÚ BEBIDAS Y POSTRES",
+                    bigDrinksSub: "6 Aguas Frescas y Dulces",
+                    foodCarouselTitle: "🌮 Platillos Mexicanos",
+                    drinksCarouselTitle: "🍹 Bebidas y Postres",
+                    swipeHint: "Desliza →",
+                    extrasTitle: "🌶️ Ingredientes Extras",
+                    extrasHint: "Toca para agregar",
+                    schedTitle: "⏰ Programar Orden Automática",
+                    testBell: "🔔 Probar Timbre (5s)",
+                    armTimer: "Activar Reloj",
+                    schedNow: "Entrega inmediata",
+                    mapTitle: "📍 Ubicación y Ruta de Entrega",
+                    resetBtn: "🔄 Reset",
+                    originPh: "Detectando tu ubicación GPS...",
+                    originBtn: "Origen",
+                    destPh: "Dirección de entrega o link Google Maps...",
+                    destBtn: "Entrega",
+                    rateLbl: "Tarifa envío por km:",
+                    demoBtn: "⚡ Botón Demo",
+                    stopDemoBtn: "🛑 Detener Demo",
+                    tapHint: "👆 Toca el mapa para fijar entrega",
+                    footerDestPrefix: "Entrega:",
+                    footerDestEmpty: "Selecciona punto en el mapa",
+                    waDirect: "Contacto Directo WhatsApp",
+                    pillApp: "APP MÓVIL",
+                    pillWeb: "SITIO WEB",
+                    agencySub: "Agencia de Web y APP",
+                    agencyDesc: "<strong>Paquetes Web y App con TODO INCLUIDO.</strong> Creamos aplicaciones móviles a medida, plataformas de pedidos con rastreo GPS y sitios web de alto impacto para hacer crecer tu negocio.",
+                    cartBarTitle: "Ver mi orden",
+                    modalTitle: "Resumen y Ticket de Pedido",
+                    driverNoteLbl: "📝 Indicaciones de preparación o entrega (opcional):",
+                    driverNotePh: "Ej. Salsa aparte, casa color beige, tocar timbre...",
+                    selectPay: "💳 Selecciona método de pago:",
+                    payPaypal: "Pagar con PayPal",
+                    payTransfer: "Transferencia SPEI",
+                    payMp: "Pagar por Mercado Pago",
+                    sumSched: "Programación",
+                    sumDest: "Dirección de entrega",
+                    sumDist: "Distancia / Tarifa",
+                    sumSub: "Alimentos y Extras",
+                    sumKm: "Envío GPS (km × tarifa)",
+                    sumTotal: "Total a pagar",
+                    confirmFinal: "Confirmar Orden, Enviar Ticket WhatsApp y Rastrear Entrega"
+                },
+                en: {
+                    langBtn: "🌐 ES",
+                    plate: "🌮 MEXICAN FLAVOR",
+                    bannerTitle: "Authentic Mexican Cravings!",
+                    bannerSub: "Live GPS Delivery",
+                    bigFoodTitle: "MEXICAN FOOD MENU",
+                    bigFoodSub: "6 Traditional Dishes",
+                    bigDrinksTitle: "DRINKS & DESSERTS MENU",
+                    bigDrinksSub: "6 Fresh Waters & Sweets",
+                    foodCarouselTitle: "🌮 Mexican Dishes",
+                    drinksCarouselTitle: "🍹 Drinks & Desserts",
+                    swipeHint: "Swipe →",
+                    extrasTitle: "🌶️ Extra Ingredients",
+                    extrasHint: "Tap to add",
+                    schedTitle: "⏰ Schedule Automatic Order",
+                    testBell: "🔔 Test Bell (5s)",
+                    armTimer: "Set Timer",
+                    schedNow: "Immediate delivery",
+                    mapTitle: "📍 Delivery Location & Route",
+                    resetBtn: "🔄 Reset",
+                    originPh: "Detecting your GPS location...",
+                    originBtn: "Origin",
+                    destPh: "Delivery address or Google Maps link...",
+                    destBtn: "Dropoff",
+                    rateLbl: "Delivery rate per km:",
+                    demoBtn: "⚡ Demo Mode",
+                    stopDemoBtn: "🛑 Stop Demo",
+                    tapHint: "👆 Tap map to set dropoff point",
+                    footerDestPrefix: "Dropoff:",
+                    footerDestEmpty: "Select point on map",
+                    waDirect: "Direct WhatsApp Contact",
+                    pillApp: "MOBILE APP",
+                    pillWeb: "WEBSITE",
+                    agencySub: "Web & App Development Agency",
+                    agencyDesc: "<strong>ALL-INCLUSIVE Web & App Packages.</strong> We build custom mobile apps, GPS delivery platforms, and high-impact websites to grow your business.",
+                    cartBarTitle: "View my order",
+                    modalTitle: "Order Summary & Ticket",
+                    driverNoteLbl: "📝 Preparation or delivery notes (optional):",
+                    driverNotePh: "E.g. Salsa on the side, beige house, ring doorbell...",
+                    selectPay: "💳 Select payment method:",
+                    payPaypal: "Pay with PayPal",
+                    payTransfer: "Bank Transfer SPEI",
+                    payMp: "Pay with Mercado Pago",
+                    sumSched: "Schedule",
+                    sumDest: "Delivery address",
+                    sumDist: "Distance / Rate",
+                    sumSub: "Food & Extras",
+                    sumKm: "GPS Delivery (km × rate)",
+                    sumTotal: "Total to pay",
+                    confirmFinal: "Confirm Order, Send WhatsApp Ticket & Track Delivery"
+                }
+            };
+            function buildRealisticFoodSvg(kind) {
+                if (kind === "tacos") {
+                    return '<svg width="136" height="68" viewBox="0 0 140 72">' +
+                        '<defs><radialGradient id="gPlate1" cx="50%" cy="55%" r="48%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#CBD5E1"/></radialGradient></defs>' +
+                        '<ellipse cx="70" cy="54" rx="58" ry="12" fill="url(#gPlate1)" stroke="#94A3B8" stroke-width="1.5"/>' +
+                        '<path d="M26 48 C26 24 62 24 62 48 Z" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>' +
+                        '<path d="M52 46 C52 20 90 20 90 46 Z" fill="#F59E0B" stroke="#92400E" stroke-width="2"/>' +
+                        '<path d="M78 48 C78 24 114 24 114 48 Z" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>' +
+                        '<circle cx="44" cy="34" r="5" fill="#DC2626"/><circle cx="70" cy="30" r="6" fill="#B91C1C"/><circle cx="96" cy="34" r="5" fill="#DC2626"/>' +
+                        '<path d="M36 33 Q44 26 52 33 M62 29 Q70 22 78 29 M88 33 Q96 26 104 33" stroke="#16A34A" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
+                        '<polygon points="66,22 74,22 70,15" fill="#FEF08A" stroke="#CA8A04" stroke-width="1"/>' +
+                        '</svg>';
+                }
+                if (kind === "pozole") {
+                    return '<svg width="136" height="68" viewBox="0 0 140 72">' +
+                        '<path d="M30 30 Q30 62 70 62 Q110 62 110 30 Z" fill="#7F1D1D" stroke="#450A0A" stroke-width="2"/>' +
+                        '<ellipse cx="70" cy="30" rx="40" ry="11" fill="#DC2626" stroke="#FCA5A5" stroke-width="2"/>' +
+                        '<circle cx="56" cy="29" r="4" fill="#FEF3C7"/><circle cx="66" cy="32" r="4.5" fill="#FEF3C7"/><circle cx="78" cy="28" r="4" fill="#FEF3C7"/><circle cx="86" cy="32" r="4" fill="#FEF3C7"/>' +
+                        '<path d="M46 27 Q58 22 72 26" stroke="#22C55E" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+                        '<circle cx="90" cy="25" r="4.5" fill="#F43F5E" stroke="#FFFFFF" stroke-width="1.2"/>' +
+                        '</svg>';
+                }
+                if (kind === "chiles") {
+                    return '<svg width="136" height="68" viewBox="0 0 140 72">' +
+                        '<ellipse cx="70" cy="52" rx="56" ry="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>' +
+                        '<path d="M34 42 C46 26 92 26 106 42 C92 52 46 52 34 42 Z" fill="#15803D"/>' +
+                        '<path d="M42 38 C56 26 84 26 98 38 C86 45 54 45 42 38 Z" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>' +
+                        '<circle cx="58" cy="34" r="2.5" fill="#DC2626"/><circle cx="68" cy="32" r="2.5" fill="#DC2626"/><circle cx="78" cy="35" r="2.5" fill="#DC2626"/><circle cx="64" cy="38" r="2.5" fill="#DC2626"/>' +
+                        '<path d="M52 30 L56 26 M74 29 L78 25" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"/>' +
+                        '</svg>';
+                }
+                if (kind === "enchiladas") {
+                    return '<svg width="136" height="68" viewBox="0 0 140 72">' +
+                        '<ellipse cx="70" cy="52" rx="56" ry="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
+                        '<rect x="34" y="32" width="72" height="9" rx="4.5" fill="#16A34A" stroke="#14532D" stroke-width="1.2"/>' +
+                        '<rect x="36" y="40" width="68" height="9" rx="4.5" fill="#22C55E" stroke="#14532D" stroke-width="1.2"/>' +
+                        '<path d="M40 35 Q70 30 100 35" stroke="#FEF9C3" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
+                        '<circle cx="55" cy="31" r="3.5" fill="#FFFFFF"/><circle cx="85" cy="31" r="3.5" fill="#FFFFFF"/>' +
+                        '</svg>';
+                }
+                if (kind === "quesadillas") {
+                    return '<svg width="136" height="68" viewBox="0 0 140 72">' +
+                        '<ellipse cx="70" cy="54" rx="54" ry="11" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>' +
+                        '<path d="M30 48 A40 32 0 0 1 110 48 Z" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>' +
+                        '<path d="M36 47 Q52 40 68 47 T102 47" stroke="#FEF08A" stroke-width="4" fill="none"/>' +
+                        '<circle cx="56" cy="34" r="3" fill="#B45309"/><circle cx="72" cy="30" r="3.5" fill="#B45309"/><circle cx="86" cy="35" r="3" fill="#B45309"/>' +
+                        '</svg>';
+                }
+                return '<svg width="136" height="68" viewBox="0 0 140 72">' +
+                    '<path d="M34 34 Q34 58 70 58 Q106 58 106 34 Z" fill="#334155" stroke="#0F172A" stroke-width="2"/>' +
+                    '<polygon points="44,58 40,65 50,65" fill="#1E293B"/><polygon points="96,58 100,65 90,65" fill="#1E293B"/>' +
+                    '<ellipse cx="70" cy="34" rx="36" ry="10" fill="#B91C1C"/>' +
+                    '<path d="M48 30 L64 20 L78 28 L92 18" stroke="#92400E" stroke-width="6" stroke-linecap="round" fill="none"/>' +
+                    '<ellipse cx="86" cy="28" rx="9" ry="5" fill="#FFFFFF" stroke="#E2E8F0"/>' +
+                    '<path d="M44 26 Q52 16 60 26" stroke="#22C55E" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+                    '</svg>';
+            }
+
+            const MEXICAN_DISHES = new Array(
+                { id: "d1", nameEs: "Tacos al Pastor (5)", nameEn: "Al Pastor Tacos (5)", descEs: "Carne adobada al trompo, piña, cilantro y cebolla.", descEn: "Marinated spit-roasted pork, pineapple, cilantro & onion.", price: 85.00, svg: buildRealisticFoodSvg("tacos") },
+                { id: "d2", nameEs: "Pozole Rojo Grande", nameEn: "Large Red Pozole", descEs: "Maíz cacahuazintle, carne de cerdo, rábano y tostadas.", descEn: "Hominy corn stew, tender pork, radish & crispy tostadas.", price: 115.00, svg: buildRealisticFoodSvg("pozole") },
+                { id: "d3", nameEs: "Chile en Nogada", nameEn: "Chile en Nogada", descEs: "Chile poblano relleno, salsa de nuez de castilla y granada.", descEn: "Stuffed poblano pepper, walnut cream sauce & pomegranate.", price: 145.00, svg: buildRealisticFoodSvg("chiles") },
+                { id: "d4", nameEs: "Enchiladas Suizas", nameEn: "Swiss Enchiladas", descEs: "Pollo deshebrado, salsa verde cremosa y queso gratinado.", descEn: "Shredded chicken, creamy tomatillo sauce & melted cheese.", price: 105.00, svg: buildRealisticFoodSvg("enchiladas") },
+                { id: "d5", nameEs: "Quesadillas Artesanales", nameEn: "Artisan Quesadillas", descEs: "Tortilla de maíz azul recién hecha, queso Oaxaca y flor.", descEn: "Handmade blue corn tortillas, Oaxaca cheese & squash blossom.", price: 78.00, svg: buildRealisticFoodSvg("quesadillas") },
+                { id: "d6", nameEs: "Molcajete Mixto VIP", nameEn: "VIP Mixed Molcajete", descEs: "Arrachera, chorizo, nopales asados, panela y salsa tatemada.", descEn: "Skirt steak, chorizo, grilled cactus, panela & roasted salsa.", price: 210.00, svg: buildRealisticFoodSvg("molcajete") }
+            );
+            function buildRealisticDrinkDessertSvg(kind) {
+                if (kind === "horchata") {
+                    return '<svg width="136" height="68" viewBox="0 0 140 72">' +
+                        '<path d="M52 16 L88 16 L82 62 L58 62 Z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>' +
+                        '<path d="M54 24 L86 24 L81 60 L59 60 Z" fill="#FEF3C7"/>' +
+                        '<rect x="61" y="26" width="8" height="8" rx="2" fill="#FFFFFF" opacity="0.85"/>' +
+                        '<rect x="72" y="30" width="8" height="8" rx="2" fill="#FFFFFF" opacity="0.85"/>' +
+                        '<line x1="78" y1="8" x2="70" y2="42" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>' +
+                        '<circle cx="66" cy="24" r="1.5" fill="#92400E"/><circle cx="74" cy="23" r="1.5" fill="#92400E"/>' +
+                        '</svg>';
+                }
+                if (kind === "jamaica") {
+                    return '<svg width="136" height="68" viewBox="0 0 140 72">' +
+                        '<path d="M52 16 L88 16 L82 62 L58 62 Z" fill="#FFE4E6" stroke="#F43F5E" stroke-width="2"/>' +
+                        '<path d="M54 22 L86 22 L81 60 L59 60 Z" fill="#BE123C"/>' +
+                        '<rect x="60" y="25" width="8" height="8" rx="2" fill="#FDA4AF" opacity="0.7"/>' +
+                        '<circle cx="84" cy="18" r="7" fill="#22C55E" stroke="#15803D" stroke-width="1.5"/>' +
+                        '<line x1="64" y1="8" x2="68" y2="44" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>' +
+                        '</svg>';
+                }
+                if (kind === "tresleches") {
+                    return '<svg width="136" height="68" viewBox="0 0 140 72">' +
+                        '<ellipse cx="70" cy="56" rx="50" ry="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>' +
+                        '<polygon points="40,50 100,50 100,28 40,36" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.5"/>' +
+                        '<path d="M38 35 Q54 24 70 30 T102 27 L102 33 L38 40 Z" fill="#FFFFFF"/>' +
+                        '<circle cx="72" cy="23" r="6" fill="#E11D48"/>' +
+                        '<path d="M70 17 L74 14" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"/>' +
+                        '</svg>';
+                }
+                if (kind === "churros") {
+                    return '<svg width="136" height="68" viewBox="0 0 140 72">' +
+                        '<ellipse cx="70" cy="56" rx="50" ry="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>' +
+                        '<line x1="42" y1="52" x2="66" y2="18" stroke="#D97706" stroke-width="7" stroke-linecap="round"/>' +
+                        '<line x1="56" y1="54" x2="80" y2="18" stroke="#F59E0B" stroke-width="7" stroke-linecap="round"/>' +
+                        '<line x1="72" y1="54" x2="94" y2="20" stroke="#B45309" stroke-width="7" stroke-linecap="round"/>' +
+                        '<circle cx="94" cy="48" r="9" fill="#451A03" stroke="#92400E" stroke-width="1.5"/>' +
+                        '</svg>';
+                }
+                if (kind === "flan") {
+                    return '<svg width="136" height="68" viewBox="0 0 140 72">' +
+                        '<ellipse cx="70" cy="56" rx="50" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
+                        '<path d="M44 52 L52 28 L88 28 L96 52 Z" fill="#FDE047" stroke="#EAB308" stroke-width="1.5"/>' +
+                        '<path d="M51 28 Q70 24 89 28 L91 34 Q70 31 49 34 Z" fill="#92400E"/>' +
+                        '<circle cx="70" cy="23" r="4.5" fill="#DC2626"/>' +
+                        '</svg>';
+                }
+                return '<svg width="136" height="68" viewBox="0 0 140 72">' +
+                    '<path d="M50 18 L90 18 L82 62 L58 62 Z" fill="#FEF08A" stroke="#D97706" stroke-width="2"/>' +
+                    '<path d="M52 24 L88 24 L81 60 L59 60 Z" fill="#F59E0B"/>' +
+                    '<path d="M53 26 Q70 34 87 26" stroke="#991B1B" stroke-width="4.5" fill="none"/>' +
+                    '<line x1="76" y1="8" x2="70" y2="44" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round"/>' +
+                    '</svg>';
+            }
+
+            const DRINKS_AND_DESSERTS = new Array(
+                { id: "b1", nameEs: "Agua de Horchata (1L)", nameEn: "Horchata Rice Water (1L)", descEs: "Arroz natural, leche evaporada, vainilla y canela molida.", descEn: "Fresh rice water, evaporated milk, vanilla & ground cinnamon.", price: 45.00, svg: buildRealisticDrinkDessertSvg("horchata") },
+                { id: "b2", nameEs: "Agua de Jamaica (1L)", nameEn: "Hibiscus Flower Water (1L)", descEs: "Infusión natural de flor de jamaica fría con toque de limón.", descEn: "Chilled natural hibiscus flower infusion with a hint of lime.", price: 42.00, svg: buildRealisticDrinkDessertSvg("jamaica") },
+                { id: "b3", nameEs: "Pastel Tres Leches", nameEn: "Tres Leches Cake Slice", descEs: "Bizcocho esponjoso bañado en tres leches con fresa natural.", descEn: "Sponge cake soaked in three milks topped with fresh strawberry.", price: 68.00, svg: buildRealisticDrinkDessertSvg("tresleches") },
+                { id: "b4", nameEs: "Churros con Cajeta (4)", nameEn: "Churros & Caramel (4)", descEs: "Crujientes con azúcar y canela, acompañados de cajeta.", descEn: "Crispy cinnamon-sugar churros served with warm goat caramel.", price: 58.00, svg: buildRealisticDrinkDessertSvg("churros") },
+                { id: "b5", nameEs: "Flan Napolitano Casero", nameEn: "Homemade Napolitano Flan", descEs: "Textura cremosa de queso con caramelo dorado tradicional.", descEn: "Creamy cheese custard topped with golden caramelized sugar.", price: 54.00, svg: buildRealisticDrinkDessertSvg("flan") },
+                { id: "b6", nameEs: "Mangonada con Chamoy", nameEn: "Mango Chamoy Smoothie", descEs: "Nieve de mango natural, chamoy artesanal, tajín y banderilla.", descEn: "Fresh mango sorbet, artisan chamoy, chili-lime & tamarind stick.", price: 62.00, svg: buildRealisticDrinkDessertSvg("mangonada") }
+            );
+
+            const EXTRA_INGREDIENTS = new Array(
+                { id: "ex1", nameEs: "🥑 Guacamole Extra", nameEn: "🥑 Extra Guacamole", price: 28.00 },
+                { id: "ex2", nameEs: "🔥 Salsa Habanera", nameEn: "🔥 Habanero Salsa", price: 15.00 },
+                { id: "ex3", nameEs: "🧀 Queso Fundido", nameEn: "🧀 Melted Cheese", price: 32.00 },
+                { id: "ex4", nameEs: "🧅 Cebollitas Asadas", nameEn: "🧅 Grilled Green Onions", price: 18.00 },
+                { id: "ex5", nameEs: "🥛 Crema y Cotija", nameEn: "🥛 Cream & Cotija Cheese", price: 16.00 },
+                { id: "ex6", nameEs: "🫓 Tortillas a Mano", nameEn: "🫓 Handmade Tortillas", price: 20.00 }
+            );
+            let originCoords = null;
+            let destCoords = null;
+            let originLabel = "";
+            let destLabel = "";
+            let routeDistanceKm = 0;
+            let routeEtaMin = 0;
+            let deliveryFee = 0;
+            let driverTimer = null;
+            let speedMultiplier = 1;
+            let selectedPaymentLabel = "Pago en Efectivo";
+            let themeIndex = 0;
+
+            let mapBounds = { minLng: 0, maxLng: 0, minLat: 0, maxLat: 0 };
+            let originPct = pair(25, 75);
+            let destPct = pair(75, 25);
+
+            let cartQtyMap = {};
+            let selectedExtrasMap = {};
+            let scheduledTimerId = null;
+            let scheduledDeliveryText = "";
+
+            function t(key) {
+                return (I18N[currentLang] && I18N[currentLang][key]) ? I18N[currentLang][key] : key;
+            }
+
+            function showToast(msg) {
+                const toast = document.getElementById("toastBox");
+                if (!toast) return;
+                toast.textContent = msg;
+                toast.style.display = "block";
+                setTimeout(function () { toast.style.display = "none"; }, 3400);
+            }
+
+            function startCartoonBannerAnimation() {
+                const track = document.getElementById("cartoonTrack");
+                const actors = [
+                    document.getElementById("actorTaco"),
+                    document.getElementById("actorAvocado"),
+                    document.getElementById("actorChili"),
+                    document.getElementById("actorDrink")
+                ];
+                if (!track || !actors[0]) return;
+
+                let tick = 0;
+                function frameLoop() {
+                    tick += 1.15;
+                    const trackW = track.clientWidth || 320;
+                    const span = trackW + 60;
+                    for (let i = 0; i < actors.length; i++) {
+                        const el = actors[i];
+                        if (!el) continue;
+                        const offset = i * (span / actors.length);
+                        const x = ((tick + offset) % span) - 50;
+                        const y = Math.sin((tick * 0.08) + (i * 1.4)) * 4;
+                        const rot = Math.cos((tick * 0.06) + i) * 6;
+                        el.style.transform = "translate(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px) rotate(" + rot.toFixed(1) + "deg)";
+                    }
+                    requestAnimationFrame(frameLoop);
+                }
+                requestAnimationFrame(frameLoop);
+            }
+
+            window.toggleAppLanguage = function () {
+                currentLang = currentLang === "es" ? "en" : "es";
+                applyLanguageUI();
+                renderAllMenusAndExtras();
+                updateCartBarUI();
+                showToast(currentLang === "es" ? "Idioma: Español" : "Language: English");
+            };
+
+            function applyLanguageUI() {
+                document.documentElement.lang = currentLang;
+                setTxt("langBtn", t("langBtn"));
+                setTxt("plateTag", t("plate"));
+                setTxt("bannerGreetTitle", t("bannerTitle"));
+                setTxt("bannerGreetSub", t("bannerSub"));
+                setTxt("bigFoodTitle", t("bigFoodTitle"));
+                setTxt("bigFoodSub", t("bigFoodSub"));
+                setTxt("bigDrinksTitle", t("bigDrinksTitle"));
+                setTxt("bigDrinksSub", t("bigDrinksSub"));
+                setTxt("foodCarouselTitle", t("foodCarouselTitle"));
+                setTxt("drinksCarouselTitle", t("drinksCarouselTitle"));
+                setTxt("foodBadgeHint", t("swipeHint"));
+                setTxt("drinksBadgeHint", t("swipeHint"));
+                setTxt("extrasSectionTitle", t("extrasTitle"));
+                setTxt("extrasHintLabel", t("extrasHint"));
+                setTxt("scheduleCardTitle", t("schedTitle"));
+                setTxt("btnTestBell", t("testBell"));
+                setTxt("btnArmTimer", t("armTimer"));
+                setTxt("mapSectionTitle", t("mapTitle"));
+                setTxt("btnResetAll", t("resetBtn"));
+
+                const oInp = document.getElementById("originInput");
+                if (oInp) oInp.placeholder = t("originPh");
+                setTxt("btnOriginSet", t("originBtn"));
+
+                const dInp = document.getElementById("mapsInput");
+                if (dInp) dInp.placeholder = t("destPh");
+                setTxt("btnDestSet", t("destBtn"));
+
+                setTxt("rateLabelText", t("rateLbl"));
+                setTxt("mapTapHintText", t("tapHint"));
+                setTxt("footerDestPrefix", t("footerDestPrefix"));
+                if (!destCoords) setTxt("footerDestLabel", t("footerDestEmpty"));
+
+                setTxt("btnWaDirectText", t("waDirect"));
+                setTxt("pillMobileAppText", t("pillApp"));
+                setTxt("pillWebSiteText", t("pillWeb"));
+                setTxt("agencySubText", t("agencySub"));
+                const agDesc = document.getElementById("agencyDescText");
+                if (agDesc) agDesc.innerHTML = t("agencyDesc");
+
+                setTxt("cartBarTitle", t("cartBarTitle"));
+                setTxt("modalTitleText", t("modalTitle"));
+                setTxt("lblDriverNote", t("driverNoteLbl"));
+                const noteInp = document.getElementById("orderPersonalNote");
+                if (noteInp) noteInp.placeholder = t("driverNotePh");
+
+                setTxt("lblSelectPay", t("selectPay"));
+                setTxt("txtPayPaypal", t("payPaypal"));
+                setTxt("txtPayTransfer", t("payTransfer"));
+                setTxt("txtPayMp", t("payMp"));
+                setTxt("sumScheduleLbl", t("sumSched"));
+                setTxt("sumDestLbl", t("sumDest"));
+                setTxt("sumDistLbl", t("sumDist"));
+                setTxt("sumSubLbl", t("sumSub"));
+                setTxt("sumKmLbl", t("sumKm"));
+                setTxt("sumTotalLbl", t("sumTotal"));
+                setTxt("btnFinalConfirmText", t("confirmFinal"));
+
+                const demoBtn = document.getElementById("btnDemoSpeed");
+                if (demoBtn) {
+                    demoBtn.textContent = speedMultiplier === 1 ? t("demoBtn") : t("stopDemoBtn");
+                }
+            }
+
+            window.cycleMarketingTheme = function () {
+                const themes = new Array("", "theme-agave", "theme-night");
+                const names = new Array("🎨 1/3", "🎨 2/3", "🎨 3/3");
+                themeIndex = (themeIndex + 1) % 3;
+                document.body.className = at(themes, themeIndex);
+                setTxt("themeBtn", at(names, themeIndex));
+            };
+            function getAllCatalogItems() {
+                return MEXICAN_DISHES.concat(DRINKS_AND_DESSERTS);
+            }
+
+            window.focusMenuSection = function (sectionKey) {
+                const btnFood = document.getElementById("btnBigFood");
+                const btnDrinks = document.getElementById("btnBigDrinks");
+                if (btnFood) btnFood.classList.toggle("active", sectionKey === "food");
+                if (btnDrinks) btnDrinks.classList.toggle("active", sectionKey === "drinks");
+
+                const targetId = sectionKey === "food" ? "foodSectionAnchor" : "drinksSectionAnchor";
+                const el = document.getElementById(targetId);
+                if (el && el.scrollIntoView) {
+                    el.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            };
+
+            function renderCarouselItems(listData, containerId) {
+                const box = document.getElementById(containerId);
+                if (!box) return;
+                box.innerHTML = "";
+
+                listData.forEach(function (item) {
+                    const qty = cartQtyMap[item.id] || 0;
+                    const name = currentLang === "es" ? item.nameEs : item.nameEn;
+                    const desc = currentLang === "es" ? item.descEs : item.descEn;
+
+                    const card = document.createElement("div");
+                    card.className = "food-card" + (qty > 0 ? " in-cart" : "");
+                    card.innerHTML =
+                        '<div>' +
+                            '<div class="food-svg-stage">' + item.svg + '</div>' +
+                            '<div class="food-name">' + name + '</div>' +
+                            '<div class="food-desc">' + desc + '</div>' +
+                        '</div>' +
+                        '<div class="food-bottom-row">' +
+                            '<span class="food-price">' + formatMoney(item.price) + '</span>' +
+                            '<div class="qty-controls">' +
+                                '<button type="button" class="btn-qty minus" onclick="updateItemQty(\'' + item.id + '\', -1)">−</button>' +
+                                '<span class="qty-val">' + qty + '</span>' +
+                                '<button type="button" class="btn-qty" onclick="updateItemQty(\'' + item.id + '\', 1)">+</button>' +
+                            '</div>' +
+                        '</div>';
+                    box.appendChild(card);
+                });
+            }
+
+            function renderAllMenusAndExtras() {
+                renderCarouselItems(MEXICAN_DISHES, "foodCarouselList");
+                renderCarouselItems(DRINKS_AND_DESSERTS, "drinksCarouselList");
+
+                const extrasBox = document.getElementById("extrasGridList");
+                if (extrasBox) {
+                    extrasBox.innerHTML = "";
+                    EXTRA_INGREDIENTS.forEach(function (ex) {
+                        const isAct = Boolean(selectedExtrasMap[ex.id]);
+                        const title = currentLang === "es" ? ex.nameEs : ex.nameEn;
+                        const chip = document.createElement("div");
+                        chip.className = "extra-chip" + (isAct ? " active" : "");
+                        chip.onclick = function () { toggleExtraIngredient(ex.id); };
+                        chip.innerHTML =
+                            '<div class="extra-info">' +
+                                '<span class="extra-title">' + title + '</span>' +
+                                '<span class="extra-cost">+' + formatMoney(ex.price) + '</span>' +
+                            '</div>' +
+                            '<span style="font-weight:900; color:' + (isAct ? 'var(--accent)' : 'var(--text-muted)') + ';">' + (isAct ? '✓' : '+') + '</span>';
+                        extrasBox.appendChild(chip);
+                    });
+                }
+            }
+
+            window.updateItemQty = function (itemId, delta) {
+                getAudioContext();
+                const current = cartQtyMap[itemId] || 0;
+                const next = Math.max(0, current + delta);
+                if (next === 0) {
+                    delete cartQtyMap[itemId];
+                } else {
+                    cartQtyMap[itemId] = next;
+                }
+                renderAllMenusAndExtras();
+                updateCartBarUI();
+            };
+
+            window.toggleExtraIngredient = function (exId) {
+                getAudioContext();
+                if (selectedExtrasMap[exId]) {
+                    delete selectedExtrasMap[exId];
+                } else {
+                    selectedExtrasMap[exId] = true;
+                }
+                renderAllMenusAndExtras();
+                updateCartBarUI();
+            };
+
+            function ensureDefaultOrderExists() {
+                const totalUnits = Object.keys(cartQtyMap).reduce(function (acc, k) { return acc + cartQtyMap[k]; }, 0);
+                if (totalUnits === 0) {
+                    cartQtyMap["d1"] = 1;
+                    cartQtyMap["b1"] = 1;
+                    renderAllMenusAndExtras();
+                    updateCartBarUI();
+                }
+            }
+
+            function executeAutomaticScheduledOrder(triggerReason) {
+                playKitchenOrderBell();
+                ensureDefaultOrderExists();
+                const statusEl = document.getElementById("timerLiveStatus");
+                if (statusEl) {
+                    statusEl.style.display = "block";
+                    statusEl.textContent = "🔔 " + triggerReason;
+                }
+                showToast("🔔 " + triggerReason);
+                window.openCheckout();
+                setTimeout(function () {
+                    buildAndSendWhatsAppTicket();
+                }, 900);
+            }
+
+            window.armScheduledOrderAlarm = function () {
+                getAudioContext();
+                const inp = document.getElementById("scheduledTimeInput");
+                const timeVal = inp ? inp.value : "";
+                if (!timeVal) {
+                    showToast(currentLang === "es" ? "Selecciona una hora en el reloj" : "Select a time on the clock");
+                    return;
+                }
+
+                if (scheduledTimerId) {
+                    clearInterval(scheduledTimerId);
+                    scheduledTimerId = null;
+                }
+
+                ensureDefaultOrderExists();
+                scheduledDeliveryText = (currentLang === "es" ? "Hora programada: " : "Scheduled: ") + timeVal + " hrs";
+
+                const statusEl = document.getElementById("timerLiveStatus");
+                if (statusEl) {
+                    statusEl.style.display = "block";
+                    statusEl.textContent = "⏳ " + scheduledDeliveryText + (currentLang === "es" ? " (Orden armada)" : " (Order armed)");
+                }
+                showToast("⏰ " + scheduledDeliveryText);
+
+                scheduledTimerId = setInterval(function () {
+                    const now = new Date();
+                    const hh = String(now.getHours()).padStart(2, "0");
+                    const mm = String(now.getMinutes()).padStart(2, "0");
+                    if ((hh + ":" + mm) === timeVal) {
+                        clearInterval(scheduledTimerId);
+                        scheduledTimerId = null;
+                        executeAutomaticScheduledOrder(
+                            currentLang === "es"
+                                ? "¡Hora cumplida (" + timeVal + ")! Orden ejecutada automáticamente"
+                                : "Scheduled time (" + timeVal + ") reached! Order triggered automatically"
+                        );
+                    }
+                }, 1000);
+            };
+
+            window.triggerTestAlarmIn5Sec = function () {
+                getAudioContext();
+                if (scheduledTimerId) {
+                    clearInterval(scheduledTimerId);
+                    scheduledTimerId = null;
+                }
+                ensureDefaultOrderExists();
+                let secs = 5;
+                scheduledDeliveryText = currentLang === "es" ? "Prueba automática (5s)" : "Auto-test (5s)";
+                const statusEl = document.getElementById("timerLiveStatus");
+                if (statusEl) {
+                    statusEl.style.display = "block";
+                    statusEl.textContent = "⏳ " + (currentLang === "es" ? "Disparando orden automática en " : "Triggering auto-order in ") + secs + "s...";
+                }
+
+                scheduledTimerId = setInterval(function () {
+                    secs -= 1;
+                    if (secs <= 0) {
+                        clearInterval(scheduledTimerId);
+                        scheduledTimerId = null;
+                        executeAutomaticScheduledOrder(
+                            currentLang === "es"
+                                ? "¡Timbre activado! Orden guardada ejecutada en automático"
+                                : "Bell ringing! Saved order executed automatically"
+                        );
+                    } else if (statusEl) {
+                        statusEl.textContent = "⏳ " + (currentLang === "es" ? "Disparando orden automática en " : "Triggering auto-order in ") + secs + "s...";
+                    }
+                }, 1000);
+            };
+            const GPS_ENGINE = {
+                bestAccuracyMeters: Infinity,
+                lastGeocodedLat: null,
+                lastGeocodedLng: null,
+                capWatchId: null,
+                webWatchId: null
+            };
+
+            function haversineMeters(lat1, lng1, lat2, lng2) {
+                const R = 6371000;
+                const dLat = (lat2 - lat1) * Math.PI / 180;
+                const dLng = (lng2 - lng1) * Math.PI / 180;
+                const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                    Math.sin(dLng / 2) * Math.sin(dLng / 2);
+                return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            }
+
+            function getRatePerKm() {
+                const inp = document.getElementById("ratePerKmInput");
+                const val = inp ? parseFloat(inp.value) : 10;
+                return isNaN(val) || val <= 0 ? 10 : val;
+            }
+
+            function formatFullAddressWithCoords(addrObj, fallbackText, lat, lng) {
+                const coordsTag = " (Coord: " + lat.toFixed(5) + ", " + lng.toFixed(5) + ")";
+                if (!addrObj) return (fallbackText || "Ubicación GPS") + coordsTag;
+                const street = [addrObj.road, addrObj.house_number].filter(Boolean).join(" ");
+                const colony = addrObj.suburb || addrObj.neighbourhood || addrObj.residential || "";
+                const city = addrObj.city || addrObj.town || addrObj.municipality || addrObj.village || addrObj.state || "";
+                const cp = addrObj.postcode ? ("C.P. " + addrObj.postcode) : "";
+                const parts = [street, colony, city, cp].filter(Boolean);
+                const cleanAddress = parts.length > 0 ? parts.join(", ") : (fallbackText || "Domicilio");
+                return cleanAddress + coordsTag;
+            }
+
+            function fetchDetailedAddressFromCoords(lat, lng, fallbackText, onDone) {
+                const revUrl = PROTO + "nominatim.openstreetmap.org/reverse?format=json&addressdetails=1&lat=" + lat + "&lon=" + lng;
+                fetch(revUrl)
+                    .then(function (r) { return r.json(); })
+                    .then(function (data) {
+                        if (data && data.address) {
+                            onDone(formatFullAddressWithCoords(data.address, fallbackText, lat, lng));
+                        } else {
+                            onDone(formatFullAddressWithCoords(null, fallbackText, lat, lng));
+                        }
+                    })
+                    .catch(function () {
+                        onDone(formatFullAddressWithCoords(null, fallbackText, lat, lng));
+                    });
+            }
+
+            function processIncomingFix(lat, lng, accuracyMeters, sourceLabel, forceFillInput) {
+                if (isNaN(lat) || isNaN(lng)) return;
+                const acc = (typeof accuracyMeters === "number" && accuracyMeters > 0) ? Math.round(accuracyMeters) : 450;
+
+                if (originCoords && !forceFillInput) {
+                    const prevLat = at(originCoords, 0);
+                    const prevLng = at(originCoords, 1);
+                    const movedMeters = haversineMeters(prevLat, prevLng, lat, lng);
+                    const isMuchMoreAccurate = acc < (GPS_ENGINE.bestAccuracyMeters * 0.85);
+                    if (!isMuchMoreAccurate && movedMeters < 8) {
+                        return;
+                    }
+                }
+
+                if (acc < GPS_ENGINE.bestAccuracyMeters || forceFillInput) {
+                    GPS_ENGINE.bestAccuracyMeters = acc;
+                }
+
+                originCoords = pair(lat, lng);
+                const qualityTag = acc <= 40 ? ("±" + acc + "m Satélite") : (acc <= 350 ? ("±" + acc + "m Wi-Fi") : "Red Aprox");
+
+                const btn = document.getElementById("gpsHeaderBtn");
+                if (btn) {
+                    btn.textContent = acc <= 45 ? ("✓ GPS ±" + acc + "m") : ("✓ " + sourceLabel);
+                    btn.classList.add("connected");
+                }
+
+                setTxt("originCoordsLabel", lat.toFixed(5) + ", " + lng.toFixed(5) + " (" + qualityTag + ")");
+
+                const inp = document.getElementById("originInput");
+                const shouldGeocode = forceFillInput ||
+                    GPS_ENGINE.lastGeocodedLat === null ||
+                    haversineMeters(GPS_ENGINE.lastGeocodedLat, GPS_ENGINE.lastGeocodedLng, lat, lng) > 15;
+
+                if (!originLabel || forceFillInput) {
+                    originLabel = formatFullAddressWithCoords(null, sourceLabel, lat, lng);
+                    if (inp && (forceFillInput || !inp.value.trim() || inp.value.indexOf("Coord:") !== -1)) {
+                        inp.value = originLabel;
+                    }
+                }
+
+                if (shouldGeocode) {
+                    GPS_ENGINE.lastGeocodedLat = lat;
+                    GPS_ENGINE.lastGeocodedLng = lng;
+                    fetchDetailedAddressFromCoords(lat, lng, sourceLabel, function (detailedOrigin) {
+                        originLabel = detailedOrigin;
+                        if (inp && (forceFillInput || !inp.value.trim() || inp.value.indexOf("Coord:") !== -1)) {
+                            inp.value = detailedOrigin;
+                        }
+                    });
+                }
+
+                if (!destCoords) {
+                    renderRealMapFrame(lat, lng, lat, lng, false);
+                } else {
+                    window.recalculateCurrentRoute();
+                }
+            }
+
+            window.requestExactHardwareTracking = function () {
+                getAudioContext();
+                showToast(currentLang === "es" ? "📡 Calibrando precisión satelital..." : "📡 Calibrating satellite precision...");
+                window.startExactTracking(true);
+            };
+
+            window.startExactTracking = async function (forceFill) {
+                GPS_ENGINE.bestAccuracyMeters = Infinity;
+                GPS_ENGINE.lastGeocodedLat = null;
+                GPS_ENGINE.lastGeocodedLng = null;
+                setTxt("gpsHeaderBtn", "📡 GPS...");
+
+                if (GPS_ENGINE.webWatchId !== null && navigator.geolocation) {
+                    navigator.geolocation.clearWatch(GPS_ENGINE.webWatchId);
+                    GPS_ENGINE.webWatchId = null;
+                }
+
+                const capGeo = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Geolocation;
+                if (capGeo && GPS_ENGINE.capWatchId !== null) {
+                    try { await capGeo.clearWatch({ id: GPS_ENGINE.capWatchId }); } catch (e) {}
+                    GPS_ENGINE.capWatchId = null;
+                }
+
+                // ETAPA 1 & 2: PUENTE NATIVO CAPACITOR (ANDROID APK / iOS IPA)
+                if (capGeo) {
+                    try {
+                        const perm = await capGeo.requestPermissions();
+                        if (perm && (perm.location === "granted" || perm.coarseLocation === "granted")) {
+                            const pos = await capGeo.getCurrentPosition({
+                                enableHighAccuracy: true,
+                                timeout: 12000,
+                                maximumAge: 5000
+                            });
+                            if (pos && pos.coords) {
+                                processIncomingFix(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy, "GPS Vivo", Boolean(forceFill));
+                            }
+                            GPS_ENGINE.capWatchId = await capGeo.watchPosition(
+                                { enableHighAccuracy: true, timeout: 15000, maximumAge: 2000 },
+                                function (wPos) {
+                                    if (wPos && wPos.coords) {
+                                        processIncomingFix(wPos.coords.latitude, wPos.coords.longitude, wPos.coords.accuracy, "GPS Vivo", false);
+                                    }
+                                }
+                            );
+                            return;
+                        }
+                    } catch (err) {}
+                }
+
+                // ETAPA 3 & 4: GEOLOCALIZACIÓN WEB DUAL (RÁPIDA WI-FI + SATÉLITE CONTINUO)
+                if ("geolocation" in navigator) {
+                    let hasWebFix = false;
+
+                    navigator.geolocation.getCurrentPosition(
+                        function (fastPos) {
+                            hasWebFix = true;
+                            processIncomingFix(fastPos.coords.latitude, fastPos.coords.longitude, fastPos.coords.accuracy, "GPS Wi-Fi", Boolean(forceFill));
+                        },
+                        function () {},
+                        { enableHighAccuracy: false, timeout: 5000, maximumAge: 30000 }
+                    );
+
+                    navigator.geolocation.getCurrentPosition(
+                        function (exactPos) {
+                            hasWebFix = true;
+                            processIncomingFix(exactPos.coords.latitude, exactPos.coords.longitude, exactPos.coords.accuracy, "GPS Satélite", Boolean(forceFill));
+                        },
+                        function () {
+                            if (!hasWebFix && !originCoords) {
+                                fallbackNetworkGeolocation(Boolean(forceFill));
+                            }
+                        },
+                        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+                    );
+
+                    GPS_ENGINE.webWatchId = navigator.geolocation.watchPosition(
+                        function (wPos) {
+                            processIncomingFix(wPos.coords.latitude, wPos.coords.longitude, wPos.coords.accuracy, "GPS Satélite", false);
+                        },
+                        function () {},
+                        { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 }
+                    );
+                    return;
+                }
+
+                // ETAPA 5: TRIANGULACIÓN IP MULTI-SERVIDOR (PC SIN GPS)
+                fallbackNetworkGeolocation(Boolean(forceFill));
+            };
+            function fallbackNetworkGeolocation(forceFill) {
+                fetch(PROTO + "ipwho.is/")
+                    .then(function (r) { return r.json(); })
+                    .then(function (data) {
+                        if (data && data.success && data.latitude && data.longitude) {
+                            const cityTxt = (data.city || "Ubicación") + ", " + (data.region || "");
+                            processIncomingFix(Number(data.latitude), Number(data.longitude), 600, cityTxt, Boolean(forceFill));
+                        } else {
+                            return fetch(PROTO + "ipapi.co/json/").then(function (r2) { return r2.json(); });
+                        }
+                    })
+                    .then(function (data2) {
+                        if (data2 && data2.latitude && data2.longitude) {
+                            const cityTxt2 = (data2.city || "Ubicación") + ", " + (data2.region || "");
+                            processIncomingFix(Number(data2.latitude), Number(data2.longitude), 600, cityTxt2, Boolean(forceFill));
+                        } else if (!originCoords) {
+                            processIncomingFix(20.6736, -103.3440, 800, "Guadalajara, Jalisco", Boolean(forceFill));
+                        }
+                    })
+                    .catch(function () {
+                        if (!originCoords) {
+                            processIncomingFix(20.6736, -103.3440, 800, "Guadalajara, Jalisco", Boolean(forceFill));
+                        }
+                    });
+            }
+            function geoToPercent(lat, lng) {
+                const spanLng = mapBounds.maxLng - mapBounds.minLng;
+                const spanLat = mapBounds.maxLat - mapBounds.minLat;
+                if (spanLng <= 0 || spanLat <= 0) return pair(50, 50);
+
+                const xPct = ((lng - mapBounds.minLng) / spanLng) * 100;
+                const yPct = ((mapBounds.maxLat - lat) / spanLat) * 100;
+                return pair(
+                    Math.max(8, Math.min(92, xPct)),
+                    Math.max(10, Math.min(90, yPct))
+                );
+            }
+
+            function renderRealMapFrame(oLat, oLng, dLat, dLng, hasRoute) {
+                const diffLat = Math.abs(dLat - oLat);
+                const diffLng = Math.abs(dLng - oLng);
+                const padLat = hasRoute ? Math.max(0.004, diffLat * 0.35) : 0.005;
+                const padLng = hasRoute ? Math.max(0.005, diffLng * 0.35) : 0.006;
+
+                mapBounds.minLng = Math.min(oLng, dLng) - padLng;
+                mapBounds.maxLng = Math.max(oLng, dLng) + padLng;
+                mapBounds.minLat = Math.min(oLat, dLat) - padLat;
+                mapBounds.maxLat = Math.max(oLat, dLat) + padLat;
+
+                const iframe = document.getElementById("osmIframe");
+                if (iframe) {
+                    const mapHost = PROTO + "www.openstreetmap.org/export/embed.html?bbox=";
+                    iframe.src = mapHost +
+                        mapBounds.minLng.toFixed(6) + "%2C" + mapBounds.minLat.toFixed(6) + "%2C" +
+                        mapBounds.maxLng.toFixed(6) + "%2C" + mapBounds.maxLat.toFixed(6) +
+                        "&layer=mapnik";
+                }
+
+                originPct = geoToPercent(oLat, oLng);
+                const ox = at(originPct, 0);
+                const oy = at(originPct, 1);
+
+                const driverPin = document.getElementById("driverPin");
+                if (driverPin) {
+                    driverPin.style.display = "block";
+                    driverPin.style.left = ox.toFixed(1) + "%";
+                    driverPin.style.top = oy.toFixed(1) + "%";
+                }
+
+                if (hasRoute) {
+                    destPct = geoToPercent(dLat, dLng);
+                    const dx = at(destPct, 0);
+                    const dy = at(destPct, 1);
+
+                    const destPin = document.getElementById("destPinBadge");
+                    if (destPin) {
+                        destPin.style.display = "block";
+                        destPin.style.left = dx.toFixed(1) + "%";
+                        destPin.style.top = dy.toFixed(1) + "%";
+                    }
+
+                    const svgLayer = document.getElementById("routeSvgLayer");
+                    const routeLine = document.getElementById("activeRouteLine");
+                    const originDot = document.getElementById("originDotSvg");
+
+                    if (svgLayer && routeLine && originDot) {
+                        svgLayer.style.display = "block";
+                        originDot.setAttribute("cx", ox.toFixed(1));
+                        originDot.setAttribute("cy", oy.toFixed(1));
+                        routeLine.setAttribute("x1", ox.toFixed(1));
+                        routeLine.setAttribute("y1", oy.toFixed(1));
+                        routeLine.setAttribute("x2", dx.toFixed(1));
+                        routeLine.setAttribute("y2", dy.toFixed(1));
+                    }
+                }
+            }
+
+            window.resetFullApp = function () {
+                getAudioContext();
+                if (driverTimer) { clearInterval(driverTimer); driverTimer = null; }
+                if (scheduledTimerId) { clearInterval(scheduledTimerId); scheduledTimerId = null; }
+
+                speedMultiplier = 1;
+                cartQtyMap = {};
+                selectedExtrasMap = {};
+                destCoords = null;
+                destLabel = "";
+                routeDistanceKm = 0;
+                routeEtaMin = 0;
+                deliveryFee = 0;
+                scheduledDeliveryText = "";
+
+                const dInp = document.getElementById("mapsInput");
+                if (dInp) dInp.value = "";
+                const tInp = document.getElementById("scheduledTimeInput");
+                if (tInp) tInp.value = "";
+                const stEl = document.getElementById("timerLiveStatus");
+                if (stEl) stEl.style.display = "none";
+
+                const svgLayer = document.getElementById("routeSvgLayer");
+                if (svgLayer) svgLayer.style.display = "none";
+                const destPin = document.getElementById("destPinBadge");
+                if (destPin) destPin.style.display = "none";
+                const pill = document.getElementById("routePill");
+                if (pill) pill.classList.remove("visible");
+
+                setTxt("destCoordsLabel", currentLang === "es" ? "Entrega: Toca el mapa" : "Dropoff: Tap map");
+                setTxt("footerDestLabel", t("footerDestEmpty"));
+                setTxt("footerFeeLabel", (currentLang === "es" ? "Envío: " : "Fee: ") + formatMoney(0));
+
+                const demoBtn = document.getElementById("btnDemoSpeed");
+                if (demoBtn) {
+                    demoBtn.textContent = t("demoBtn");
+                    demoBtn.classList.remove("fast");
+                }
+
+                renderAllMenusAndExtras();
+                updateCartBarUI();
+                window.startExactTracking(true);
+                showToast(currentLang === "es" ? "🔄 Todo reiniciado y GPS recalibrado" : "🔄 All reset & GPS recalibrated");
+            };
+            function resolveAddressOrMapsLink(rawText, onSuccess) {
+                let decoded = rawText;
+                try {
+                    decoded = decodeURIComponent(rawText.replace(/\+/g, " "));
+                } catch (e) {}
+
+                const dataMatch = decoded.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+                const coordMatch = decoded.match(/(@|q=|query=|ll=)?(-?\d+\.\d+),\s*(-?\d+\.\d+)/);
+                const placeMatch = decoded.match(/\/place\/([^\/@?]+)/);
+                const parsedName = (placeMatch && at(placeMatch, 1)) ? at(placeMatch, 1).trim() : "";
+
+                if (dataMatch && at(dataMatch, 1) && at(dataMatch, 2)) {
+                    const lat = parseFloat(at(dataMatch, 1));
+                    const lng = parseFloat(at(dataMatch, 2));
+                    fetchDetailedAddressFromCoords(lat, lng, parsedName, function (fullAddr) {
+                        onSuccess(lat, lng, fullAddr);
+                    });
+                    return;
+                }
+
+                if (coordMatch && at(coordMatch, 2) && at(coordMatch, 3)) {
+                    const lat = parseFloat(at(coordMatch, 2));
+                    const lng = parseFloat(at(coordMatch, 3));
+                    fetchDetailedAddressFromCoords(lat, lng, parsedName, function (fullAddr) {
+                        onSuccess(lat, lng, fullAddr);
+                    });
+                    return;
+                }
+
+                const cleanText = decoded.split("http").shift().trim();
+                const searchQuery = parsedName || cleanText;
+
+                if (!searchQuery) {
+                    showToast(currentLang === "es" ? "Escribe Calle y Ciudad" : "Enter Street and City");
+                    return;
+                }
+
+                showToast((currentLang === "es" ? "Buscando: " : "Searching: ") + searchQuery + "...");
+                const searchUrl = PROTO + "nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=1&q=" + encodeURIComponent(searchQuery);
+
+                fetch(searchUrl)
+                    .then(function (r) { return r.json(); })
+                    .then(function (data) {
+                        if (data && data.length > 0) {
+                            const first = at(data, 0);
+                            const lat = parseFloat(first.lat);
+                            const lng = parseFloat(first.lon);
+                            const fullAddr = formatFullAddressWithCoords(first.address, searchQuery, lat, lng);
+                            onSuccess(lat, lng, fullAddr);
+                        } else {
+                            showToast(currentLang === "es" ? "No encontrada. Incluye ciudad" : "Not found. Include city");
+                        }
+                    })
+                    .catch(function () {
+                        showToast(currentLang === "es" ? "Sin conexión" : "Offline");
+                    });
+            }
+
+            window.setOriginFromInput = function () {
+                const raw = document.getElementById("originInput").value.trim();
+                if (!raw) {
+                    window.startExactTracking(true);
+                    return;
+                }
+                resolveAddressOrMapsLink(raw, function (lat, lng, label) {
+                    processIncomingFix(lat, lng, 15, label, true);
+                    showToast((currentLang === "es" ? "✓ Origen fijado: " : "✓ Origin set: ") + label);
+                });
+            };
+
+            window.setDestinationFromInput = function () {
+                const raw = document.getElementById("mapsInput").value.trim();
+                if (!raw) {
+                    showToast(currentLang === "es" ? "Escribe dirección o pega link" : "Enter address or paste link");
+                    return;
+                }
+                if (!originCoords) {
+                    showToast(currentLang === "es" ? "Esperando ubicación GPS de origen" : "Waiting for origin GPS");
+                    return;
+                }
+                resolveAddressOrMapsLink(raw, function (lat, lng, label) {
+                    destCoords = pair(lat, lng);
+                    destLabel = label;
+                    window.recalculateCurrentRoute();
+                });
+            };
+
+            window.selectPointOnMapClick = function (e) {
+                getAudioContext();
+                if (!originCoords) {
+                    showToast(currentLang === "es" ? "Primero fija tu Origen GPS" : "Set Origin GPS first");
+                    return;
+                }
+                const box = document.getElementById("mapViewport").getBoundingClientRect();
+                const relX = (e.clientX - box.left) / box.width;
+                const relY = (e.clientY - box.top) / box.height;
+
+                const dLng = mapBounds.minLng + relX * (mapBounds.maxLng - mapBounds.minLng);
+                const dLat = mapBounds.maxLat - relY * (mapBounds.maxLat - mapBounds.minLat);
+
+                destCoords = pair(dLat, dLng);
+                destLabel = "(Coord: " + dLat.toFixed(5) + ", " + dLng.toFixed(5) + ")";
+                document.getElementById("mapsInput").value = dLat.toFixed(5) + ", " + dLng.toFixed(5);
+                window.recalculateCurrentRoute();
+
+                fetchDetailedAddressFromCoords(dLat, dLng, "Entrega", function (fullAddr) {
+                    destLabel = fullAddr;
+                    document.getElementById("mapsInput").value = fullAddr;
+                    setTxt("footerDestLabel", fullAddr);
+                });
+            };
+            window.recalculateCurrentRoute = function () {
+                if (!originCoords || !destCoords) return;
+
+                const oLat = at(originCoords, 0);
+                const oLng = at(originCoords, 1);
+                const dLat = at(destCoords, 0);
+                const dLng = at(destCoords, 1);
+
+                renderRealMapFrame(oLat, oLng, dLat, dLng, true);
+
+                setTxt("destCoordsLabel", (currentLang === "es" ? "Entrega: " : "Dropoff: ") + dLat.toFixed(4) + ", " + dLng.toFixed(4));
+
+                const osrmBase = PROTO + "router.project-osrm.org/route/v1/driving/";
+                const osrmUrl = osrmBase + oLng + "," + oLat + ";" + dLng + "," + dLat + "?overview=false";
+
+                fetch(osrmUrl)
+                    .then(function (r) { return r.json(); })
+                    .then(function (data) {
+                        if (data && data.routes && data.routes.length > 0) {
+                            const route = at(data.routes, 0);
+                            const km = (route.distance / 1000);
+                            const mins = Math.max(3, Math.round(route.duration / 60));
+                            applyDistanceAndFee(km, mins);
+                        } else {
+                            computeFallbackHaversine(oLat, oLng, dLat, dLng);
+                        }
+                    })
+                    .catch(function () {
+                        computeFallbackHaversine(oLat, oLng, dLat, dLng);
+                    });
+            };
+
+            function computeFallbackHaversine(oLat, oLng, dLat, dLng) {
+                const km = Math.max(0.5, (haversineMeters(oLat, oLng, dLat, dLng) / 1000) * 1.25);
+                const mins = Math.max(4, Math.round(km * 2.2));
+                applyDistanceAndFee(km, mins);
+            }
+
+            function applyDistanceAndFee(kmVal, minsVal) {
+                const rate = getRatePerKm();
+                routeDistanceKm = kmVal.toFixed(2);
+                routeEtaMin = minsVal;
+                deliveryFee = Number(routeDistanceKm) * rate;
+
+                const pill = document.getElementById("routePill");
+                if (pill) pill.classList.add("visible");
+                setTxt("pillEta", routeEtaMin + " min");
+                setTxt("pillDist", routeDistanceKm + " km × " + CURRENCY + rate + "/km");
+                setTxt("footerDestLabel", destLabel);
+                setTxt("footerFeeLabel", (currentLang === "es" ? "Envío: " : "Fee: ") + formatMoney(deliveryFee));
+
+                updateCartBarUI();
+                showToast("✓ " + routeDistanceKm + " km (" + formatMoney(deliveryFee) + ")");
+            }
+
+            function computeFoodAndExtrasSubtotal() {
+                let total = 0;
+                getAllCatalogItems().forEach(function (item) {
+                    const q = cartQtyMap[item.id] || 0;
+                    if (q > 0) total += item.price * q;
+                });
+                EXTRA_INGREDIENTS.forEach(function (ex) {
+                    if (selectedExtrasMap[ex.id]) total += ex.price;
+                });
+                return total;
+            }
+
+            function updateCartBarUI() {
+                const bar = document.getElementById("cartBar");
+                if (!bar) return;
+
+                let units = 0;
+                Object.keys(cartQtyMap).forEach(function (k) { units += cartQtyMap[k]; });
+                Object.keys(selectedExtrasMap).forEach(function (k) { if (selectedExtrasMap[k]) units += 1; });
+
+                const sub = computeFoodAndExtrasSubtotal();
+                const grand = sub + deliveryFee;
+
+                bar.classList.add("visible");
+                setTxt("cartCountBadge", String(units));
+                setTxt("cartBarTitle", t("cartBarTitle"));
+                setTxt("cartTotalPreview", formatMoney(grand));
+            }
+            window.selectPaymentMethod = function (method) {
+                getAudioContext();
+                const card = document.getElementById("paymentDetailsCard");
+                if (!card) return;
+
+                document.querySelectorAll(".btn-pay-method").forEach(function (b) { b.classList.remove("selected"); });
+                card.classList.add("visible");
+
+                if (method === "paypal") {
+                    const btn = document.getElementById("btnPayPaypal");
+                    if (btn) btn.classList.add("selected");
+                    selectedPaymentLabel = "PayPal";
+                    card.innerHTML =
+                        "<strong>🅿️ PayPal</strong> <em>(datos de ejemplo / demo)</em><br>" +
+                        "Email: <strong>pagos.demo@artecreacionvisual.mx</strong><br>" +
+                        "Titular: Arte Creación Visual MX";
+                } else if (method === "transfer") {
+                    const btn = document.getElementById("btnPayTransfer");
+                    if (btn) btn.classList.add("selected");
+                    selectedPaymentLabel = "Transferencia SPEI";
+                    card.innerHTML =
+                        "<strong>🏦 Transferencia SPEI</strong> <em>(datos de ejemplo / demo)</em><br>" +
+                        "Banco: <strong>BBVA Bancomer</strong><br>" +
+                        "CLABE: <strong>012 320 00192837465 0</strong><br>" +
+                        "Cuenta: <strong>0192837465</strong>";
+                } else if (method === "mercadopago") {
+                    const btn = document.getElementById("btnPayMp");
+                    if (btn) btn.classList.add("selected");
+                    selectedPaymentLabel = "Mercado Pago";
+                    card.innerHTML =
+                        "<strong>🤝 Mercado Pago / Mercado Libre</strong> <em>(datos de ejemplo / demo)</em><br>" +
+                        "Alias CVU: <strong>artecreacion.mp.demo</strong><br>" +
+                        "CLABE MP: <strong>722 969 01092837465 1</strong>";
+                }
+            };
+
+            window.openCheckout = function () {
+                getAudioContext();
+                const container = document.getElementById("cartItemsContainer");
+                if (!container) return;
+                container.innerHTML = "";
+
+                let hasAnyItem = false;
+                getAllCatalogItems().forEach(function (item) {
+                    const q = cartQtyMap[item.id] || 0;
+                    if (q > 0) {
+                        hasAnyItem = true;
+                        const title = currentLang === "es" ? item.nameEs : item.nameEn;
+                        const row = document.createElement("div");
+                        row.className = "cart-item-row";
+                        row.innerHTML =
+                            '<div><strong>' + q + 'x ' + title + '</strong><br><small style="color:var(--text-muted)">' + formatMoney(item.price) + ' c/u</small></div>' +
+                            '<strong>' + formatMoney(item.price * q) + '</strong>';
+                        container.appendChild(row);
+                    }
+                });
+
+                EXTRA_INGREDIENTS.forEach(function (ex) {
+                    if (selectedExtrasMap[ex.id]) {
+                        hasAnyItem = true;
+                        const exName = currentLang === "es" ? ex.nameEs : ex.nameEn;
+                        const row = document.createElement("div");
+                        row.className = "cart-item-row";
+                        row.innerHTML =
+                            '<div><strong>' + exName + '</strong><br><small style="color:var(--text-muted)">Ingrediente extra</small></div>' +
+                            '<strong>+' + formatMoney(ex.price) + '</strong>';
+                        container.appendChild(row);
+                    }
+                });
+
+                if (!hasAnyItem) {
+                    const emptyRow = document.createElement("div");
+                    emptyRow.className = "cart-item-row";
+                    emptyRow.innerHTML = '<span style="color:var(--text-muted)">' +
+                        (currentLang === "es" ? "Agrega platillos o bebidas del menú arriba" : "Add dishes or drinks from the menu above") +
+                        '</span><strong>$0.00</strong>';
+                    container.appendChild(emptyRow);
+                }
+
+                const sub = computeFoodAndExtrasSubtotal();
+                const rate = getRatePerKm();
+                setTxt("checkoutSchedule", scheduledDeliveryText || t("schedNow"));
+                setTxt("checkoutDest", destLabel || t("footerDestEmpty"));
+                setTxt("checkoutRouteInfo", routeDistanceKm + " km × " + CURRENCY + rate + "/km");
+                setTxt("checkoutSubtotal", formatMoney(sub));
+                setTxt("checkoutDelivery", formatMoney(deliveryFee));
+                setTxt("checkoutTotal", formatMoney(sub + deliveryFee));
+
+                const modal = document.getElementById("modalOverlay");
+                if (modal) modal.classList.add("open");
+            };
+
+            window.closeModalOutside = function (e) {
+                if (e && e.target && e.target.id === "modalOverlay") {
+                    const modal = document.getElementById("modalOverlay");
+                    if (modal) modal.classList.remove("open");
+                }
+            };
+            function buildAndSendWhatsAppTicket() {
+                const now = new Date();
+                const hourStr = now.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+                const dateStr = now.toLocaleDateString("es-MX");
+
+                let itemsLines = "";
+                getAllCatalogItems().forEach(function (item) {
+                    const q = cartQtyMap[item.id] || 0;
+                    if (q > 0) {
+                        const title = currentLang === "es" ? item.nameEs : item.nameEn;
+                        itemsLines += "• " + q + "x " + title + " - " + formatMoney(item.price * q) + "\n";
+                    }
+                });
+
+                EXTRA_INGREDIENTS.forEach(function (ex) {
+                    if (selectedExtrasMap[ex.id]) {
+                        const exName = currentLang === "es" ? ex.nameEs : ex.nameEn;
+                        itemsLines += "• Extra: " + exName + " (+" + formatMoney(ex.price) + ")\n";
+                    }
+                });
+
+                if (!itemsLines) {
+                    itemsLines = "• Orden de prueba / Demo order\n";
+                }
+
+                const noteInput = document.getElementById("orderPersonalNote");
+                const personalNote = noteInput && noteInput.value.trim()
+                    ? noteInput.value.trim()
+                    : (currentLang === "es" ? "Sin indicaciones adicionales" : "No additional notes");
+
+                const subtotal = computeFoodAndExtrasSubtotal();
+                const grandTotal = subtotal + deliveryFee;
+                const originText = originLabel || "GPS";
+                const schedDisplay = scheduledDeliveryText || t("schedNow");
+
+                const ticketMsg =
+                    "ME INTERESA COMPRAR MI APP - Prueba de TICKET DE PEDIDO -\n\n" +
+                    "🌮 *SABOR MEXICANO GPS - ARTE CREACIÓN VISUAL*\n" +
+                    "📅 Fecha / Date: " + dateStr + " | ⏰ Hora: " + hourStr + "\n" +
+                    "🗓️ *Programación / Schedule:* " + schedDisplay + "\n" +
+                    "----------------------------------\n" +
+                    "🟢 *Origen / Pickup:* " + originText + "\n" +
+                    "🏁 *Entrega / Dropoff:* " + (destLabel || "Ubicación seleccionada") + "\n" +
+                    "🛣️ *Distancia / Distance:* " + routeDistanceKm + " km\n" +
+                    "⏱️ *Tiempo estimado / ETA:* " + routeEtaMin + " min\n" +
+                    "💳 *Método de pago / Payment:* " + selectedPaymentLabel + "\n" +
+                    "----------------------------------\n" +
+                    "🍽️ *DETALLE DE LA ORDEN / ORDER:*\n" +
+                    itemsLines +
+                    "----------------------------------\n" +
+                    "📝 *Indicaciones / Notes:* " + personalNote + "\n" +
+                    "----------------------------------\n" +
+                    "Alimentos + Extras: " + formatMoney(subtotal) + "\n" +
+                    "Envío GPS (" + routeDistanceKm + " km): " + formatMoney(deliveryFee) + "\n" +
+                    "💰 *TOTAL A PAGAR / TOTAL: " + formatMoney(grandTotal) + "*";
+
+                const waUrl = PROTO + "wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(ticketMsg);
+                const popup = window.open(waUrl, "_blank");
+                if (!popup || popup.closed || typeof popup.closed === "undefined") {
+                    window.location.href = waUrl;
+                }
+            }
+
+            window.openDirectWhatsAppContact = function () {
+                const contactMsg = "Hola!, me interesa tener mi propia app";
+                const waContactUrl = PROTO + "wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(contactMsg);
+                const popup = window.open(waContactUrl, "_blank");
+                if (!popup || popup.closed || typeof popup.closed === "undefined") {
+                    window.location.href = waContactUrl;
+                }
+            };
+            window.toggleDemoSpeed = function (e) {
+                if (e) e.stopPropagation();
+                getAudioContext();
+                const btn = document.getElementById("btnDemoSpeed");
+
+                if (speedMultiplier === 1) {
+                    speedMultiplier = 20;
+                    if (btn) {
+                        btn.textContent = t("stopDemoBtn");
+                        btn.classList.add("fast");
+                    }
+
+                    if (!originCoords) {
+                        originCoords = pair(20.6736, -103.3440);
+                        originLabel = "Av. Vallarta 1500, Americana, Guadalajara, C.P. 44160 (Coord: 20.67360, -103.34400)";
+                    }
+                    if (!destCoords) {
+                        const oLatBase = at(originCoords, 0);
+                        const oLngBase = at(originCoords, 1);
+                        destCoords = pair(oLatBase + 0.022, oLngBase - 0.025);
+                        const dLatDemo = at(destCoords, 0);
+                        const dLngDemo = at(destCoords, 1);
+                        destLabel = "Entrega Demo (Coord: " + dLatDemo.toFixed(5) + ", " + dLngDemo.toFixed(5) + ")";
+                        const destInput = document.getElementById("mapsInput");
+                        if (destInput) destInput.value = destLabel;
+                        fetchDetailedAddressFromCoords(dLatDemo, dLngDemo, "Entrega Demo", function (fullAddr) {
+                            destLabel = fullAddr;
+                            if (destInput) destInput.value = fullAddr;
+                            setTxt("footerDestLabel", fullAddr);
+                        });
+                    }
+
+                    const oLat = at(originCoords, 0);
+                    const oLng = at(originCoords, 1);
+                    const dLat = at(destCoords, 0);
+                    const dLng = at(destCoords, 1);
+
+                    renderRealMapFrame(oLat, oLng, dLat, dLng, true);
+                    setTxt("destCoordsLabel", (currentLang === "es" ? "Entrega: " : "Dropoff: ") + dLat.toFixed(4) + ", " + dLng.toFixed(4));
+                    computeFallbackHaversine(oLat, oLng, dLat, dLng);
+
+                    startDriverAnimationOnly();
+                    showToast(currentLang === "es" ? "🚀 Demo de entrega iniciada" : "🚀 Live delivery demo started");
+                } else {
+                    speedMultiplier = 1;
+                    if (driverTimer) {
+                        clearInterval(driverTimer);
+                        driverTimer = null;
+                    }
+                    if (btn) {
+                        btn.textContent = t("demoBtn");
+                        btn.classList.remove("fast");
+                    }
+                    showToast(currentLang === "es" ? "Demo detenida" : "Demo stopped");
+                }
+            };
+
+            function startDriverAnimationOnly() {
+                const pin = document.getElementById("driverPin");
+                if (!pin) return;
+                if (driverTimer) clearInterval(driverTimer);
+
+                const startX = at(originPct, 0);
+                const startY = at(originPct, 1);
+                const endX = at(destPct, 0);
+                const endY = at(destPct, 1);
+
+                const totalDurationMs = Math.max(1, routeEtaMin) * 60 * 1000;
+                const startTimestamp = Date.now();
+
+                pin.style.left = startX.toFixed(2) + "%";
+                pin.style.top = startY.toFixed(2) + "%";
+
+                function updateRealClockTick() {
+                    const elapsedMs = (Date.now() - startTimestamp) * speedMultiplier;
+                    const remainingMs = Math.max(0, totalDurationMs - elapsedMs);
+                    const progressRatio = Math.min(1, elapsedMs / totalDurationMs);
+
+                    const curX = startX + (endX - startX) * progressRatio;
+                    const curY = startY + (endY - startY) * progressRatio;
+
+                    pin.style.left = curX.toFixed(2) + "%";
+                    pin.style.top = curY.toFixed(2) + "%";
+
+                    const totalSecondsLeft = Math.ceil(remainingMs / 1000);
+                    const mins = Math.floor(totalSecondsLeft / 60);
+                    const secs = totalSecondsLeft % 60;
+                    const minStr = mins < 10 ? "0" + mins : String(mins);
+                    const secStr = secs < 10 ? "0" + secs : String(secs);
+                    const formattedClock = minStr + ":" + secStr;
+
+                    if (remainingMs <= 0) {
+                        pin.style.left = endX.toFixed(2) + "%";
+                        pin.style.top = endY.toFixed(2) + "%";
+                        setTxt("pillEta", currentLang === "es" ? "00:00 • ¡Entregado!" : "00:00 • Delivered!");
+                        setTxt("pillDist", routeDistanceKm + (currentLang === "es" ? " km • Pedido entregado" : " km • Order delivered"));
+                        playDoorbellArrival();
+                        showToast(currentLang === "es" ? "🔔 ¡Timbre! Tu pedido llegó a tu domicilio" : "🔔 Ding-Dong! Your order arrived at your address");
+                        clearInterval(driverTimer);
+                        driverTimer = null;
+                        return;
+                    }
+
+                    setTxt("pillEta", formattedClock + " min");
+                    setTxt("pillDist", routeDistanceKm + " km • " + Math.round(progressRatio * 100) + "%");
+                }
+
+                updateRealClockTick();
+                driverTimer = setInterval(updateRealClockTick, 1000);
+            }
+
+            window.launchLiveDriverOnMap = function () {
+                getAudioContext();
+                if (!originCoords || !destCoords) {
+                    showToast(currentLang === "es" ? "Fija primero tu Origen y Entrega en el mapa" : "Set Origin and Dropoff on map first");
+                    return;
+                }
+                buildAndSendWhatsAppTicket();
+                const modal = document.getElementById("modalOverlay");
+                if (modal) modal.classList.remove("open");
+                showToast(currentLang === "es" ? "📲 Orden enviada a WhatsApp y rastreo iniciado" : "📲 Order sent to WhatsApp & tracking live");
+                startDriverAnimationOnly();
+            };
+
+            const langBtnEl = document.getElementById("langBtn");
+            if (langBtnEl) langBtnEl.onclick = function () { window.toggleAppLanguage(); };
+
+            const themeBtnEl = document.getElementById("themeBtn");
+            if (themeBtnEl) themeBtnEl.onclick = function () { window.cycleMarketingTheme(); };
+
+            const headerBtn = document.getElementById("gpsHeaderBtn");
+            if (headerBtn) headerBtn.onclick = function () { window.requestExactHardwareTracking(); };
+
+            setTxt("currencySymbolHeader", CURRENCY);
+
+            applyLanguageUI();
+            renderAllMenusAndExtras();
+            updateCartBarUI();
+            startCartoonBannerAnimation();
+
+            document.addEventListener("deviceready", function () {
+                window.startExactTracking(true);
+            }, false);
+
+            setTimeout(function () {
+                window.startExactTracking(true);
+            }, 250);
+        })();
+    </script>
+</body>
+</html>
 

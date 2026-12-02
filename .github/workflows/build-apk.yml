@@ -1,0 +1,111 @@
+name: Compilar APK Oficial Sabor Mexicano GPS
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar archivos del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Instalar Capacitor y plugin nativo GPS
+        run: |
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/geolocation@6 @capacitor/assets
+          npx cap init "Arte Creación Visual Sabor Mexicano" "mx.artecreacionvisual.sabormexicano" --web-dir=www
+          npx cap add android
+
+      - name: Generar iconos oficiales desde icon.png
+        run: |
+          if [ -f "icon.png" ]; then
+            mkdir -p assets
+            cp icon.png assets/icon-only.png
+            cp icon.png assets/icon-foreground.png
+            cp icon.png assets/icon-background.png
+            cp icon.png assets/splash.png
+            npx capacitor-assets generate --android
+          fi
+
+      - name: Configurar permisos GPS nativos, nombre y WhatsApp
+        run: |
+          python3 -c '
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p).read()
+          perms = """
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+              <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+              <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+              <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+          """
+          s = s.replace("</manifest>", perms + "\n</manifest>")
+          open(p, "w").write(s)
+          '
+
+          CONFIG="capacitor.config.json"
+          cat << 'EOF' > $CONFIG
+          {
+            "appId": "mx.artecreacionvisual.sabormexicano",
+            "appName": "Arte Creación Visual Sabor Mexicano",
+            "webDir": "www",
+            "server": {
+              "androidScheme": "https",
+              "allowNavigation": [
+                "*.openstreetmap.org",
+                "*.project-osrm.org",
+                "ipwho.is",
+                "ipapi.co",
+                "wa.me",
+                "*.whatsapp.com",
+                "*.artecreacionvisual.mx"
+              ]
+            }
+          }
+          EOF
+
+          npx cap sync android
+
+          STRINGS="android/app/src/main/res/values/strings.xml"
+          cat << 'EOF' > $STRINGS
+          <?xml version='1.0' encoding='utf-8'?>
+          <resources>
+              <string name="app_name">Arte Creación Visual Sabor Mexicano</string>
+              <string name="title_activity_main">Arte Creación Visual Sabor Mexicano</string>
+              <string name="package_name">mx.artecreacionvisual.sabormexicano</string>
+              <string name="custom_url_scheme">mx.artecreacionvisual.sabormexicano</string>
+          </resources>
+          EOF
+
+      - name: Firmar y compilar APK con nombre personalizado
+        run: |
+          KEYSTORE_PATH="$GITHUB_WORKSPACE/acv_sabormex.keystore"
+          keytool -genkey -v -keystore "$KEYSTORE_PATH" -alias acv_mex_key -keyalg RSA -keysize 2048 -validity 10000 -storepass acv2026pass -keypass acv2026pass -dname "CN=Arte Creacion Visual, OU=Apps, O=ACV, L=Zapopan, S=Jalisco, C=MX"
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file="$KEYSTORE_PATH" \
+            -Pandroid.injected.signing.store.password=acv2026pass \
+            -Pandroid.injected.signing.key.alias=acv_mex_key \
+            -Pandroid.injected.signing.key.password=acv2026pass
+          APK_RELEASE=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          cp "$APK_RELEASE" "$GITHUB_WORKSPACE/ArteCreacionVisual-SaborMexicano.apk"
+
+      - name: Publicar ArteCreacionVisual-SaborMexicano.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArteCreacionVisual-SaborMexicano
+          path: ArteCreacionVisual-SaborMexicano.apk
